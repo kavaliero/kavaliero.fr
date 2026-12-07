@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 ans de jeux indés sur Steam&nbsp;: les données | Kavaliero</title>
+<meta name="description" content="Les données, la méthode et les sources de la course des avis en français sur Steam, de 2010 à 2026. De quoi vérifier un chiffre ou refaire la course.">
+<link rel="canonical" href="https://kavaliero.fr/courses/jeux-indes/">
+<meta name="theme-color" content="#1E1B3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Kavaliero">
+<meta property="og:url" content="https://kavaliero.fr/courses/jeux-indes/">
+<meta property="og:title" content="16 ans de jeux indés sur Steam&nbsp;: les données | Kavaliero">
+<meta property="og:description" content="Les données, la méthode et les sources de la course des avis en français sur Steam, de 2010 à 2026. De quoi vérifier un chiffre ou refaire la course.">
+<meta property="og:image" content="https://kavaliero.fr/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/new-rocker.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Jersey 10"; src: url("/fonts/jersey10.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15"; src: url("/fonts/jersey15.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "New Rocker"; src: url("/fonts/new-rocker.woff2") format("woff2"); font-display: swap; }
+
+/* Palette « Heure dorée ». Les polices Jersey ne sont nettes qu'aux multiples de leur grille&nbsp;:
+   Jersey 10 à 18.667px ou 37.333px, Jersey 15 à 27px. Ne pas changer ces tailles au hasard. */
+:root {
+  --nuit: #1E1B3A; --crepuscule: #2E2350; --violet: #4A2C63; --prune: #6E3570; --rose: #9A4170;
+  --corail: #E0745F; --orange: #F09A5B; --or: #F7BE6A; --lumiere: #FCDD8E; --acier: #7FA0C8; --vin: #7B2433;
+  --encre: #120F2A; --survol: #3A2D63; --texte: #E7D9EE; --doux: #C9B8D8; --discret: #A894B8;
+  --lecture: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--nuit); }
+body { margin: 0; background: var(--nuit); color: var(--texte); font-family: var(--lecture); font-size: 17px; line-height: 1.65; overflow-wrap: break-word; }
+a { color: var(--lumiere); text-decoration: underline; text-decoration-color: var(--prune); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--or); }
+a:focus-visible { outline: 3px solid var(--lumiere); outline-offset: 3px; }
+img { display: block; }
+
+.page { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.haut { padding: 18px 0 0; }
+.retour { display: inline-block; font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--doux); text-decoration: none; padding: 10px 0; }
+.retour:hover { color: var(--lumiere); }
+h1 { margin: 10px 0 16px; font-family: "New Rocker", serif; font-weight: 400; font-size: 34px; line-height: 1.2; color: var(--or); text-shadow: 0 3px 0 var(--prune); text-wrap: balance; }
+h2 { margin: 44px 0 12px; padding-top: 22px; border-top: 2px solid var(--crepuscule); font-family: "New Rocker", serif; font-weight: 400; font-size: 27px; line-height: 1.25; color: var(--or); }
+h1 + p { font-size: 18px; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--corail); }
+strong { color: var(--lumiere); font-weight: 600; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88em; background: var(--crepuscule); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0 0 16px; padding: 14px 16px; overflow-x: auto; background: var(--encre); border: 2px solid var(--violet); border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: 14px; line-height: 1.5; white-space: pre; overflow-wrap: normal; }
+.defil { margin: 0 0 18px; overflow-x: auto; border: 2px solid var(--violet); border-radius: 4px; background: var(--encre); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--crepuscule); }
+th { font-family: "Jersey 10", monospace; font-weight: 400; font-size: 18.667px; line-height: 20px; color: var(--or); background: var(--crepuscule); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.classement td:first-child, .classement th:first-child { width: 3.2em; text-align: right; color: var(--discret); }
+.fichiers table { min-width: 560px; }
+.regle-table table { min-width: 1500px; font-size: 14px; }
+.regle-table td:nth-child(8) { min-width: 380px; }
+.regle-table td:nth-child(9) { min-width: 300px; }
+details { margin: 0 0 18px; }
+summary { cursor: pointer; display: inline-block; padding: 10px 14px; font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--lumiere);
+  background: var(--crepuscule); border: 2px solid var(--encre); box-shadow: inset 0 2px 0 var(--violet); }
+summary:hover { border-color: var(--or); background: var(--survol); }
+summary:focus-visible { outline: 3px solid var(--lumiere); outline-offset: 3px; }
+details[open] summary { margin-bottom: 12px; }
+.sources li, .images li { font-size: 15.5px; line-height: 1.55; }
+.images ul { columns: 1; }
+
+/* Bloc Discord, repris de l'accueil */
+.discord { display: flex; align-items: center; gap: 12px; margin: 30px 0; padding: 10px 14px 12px; text-align: left; text-decoration: none;
+  background: var(--or); border: 2px solid var(--encre); box-shadow: inset 0 2px 0 var(--lumiere), inset 0 -4px 0 var(--corail); }
+.discord:hover { background: var(--lumiere); }
+.discord img { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--vin); }
+.discord-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1; }
+.discord-titre { font-family: "Jersey 10", monospace; font-size: 37.333px; line-height: 36px; color: var(--nuit); }
+.discord-sous { font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--violet); }
+.discord .curseur { display: none; width: 10px; height: 18px; flex-shrink: 0; }
+
+.pied { margin-top: 44px; padding: 18px 0 34px; border-top: 2px solid var(--crepuscule); }
+.domaine { font-family: "New Rocker", serif; font-size: 22px; line-height: 26px; color: var(--or); text-decoration: none; }
+
+@media (min-width: 600px) {
+  body { font-size: 18px; }
+  h1 { font-size: 46px; }
+  h2 { font-size: 32px; }
+  .discord .curseur { display: block; }
+  .images ul { columns: 2; column-gap: 28px; }
+  .images li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="haut"><a class="retour" href="/">&larr; kavaliero.fr</a></div>
+<h1>16 ans de jeux indés sur Steam&nbsp;: la course des avis en français</h1>
+
+<!-- LIEN DE LA VIDÉO&nbsp;: remplacer par l'adresse de la vidéo quand elle sera publique -->
+<p>Les données, la méthode et les sources de la vidéo de Kavaliero, <a href="https://www.youtube.com/@kavalierogamedev">sur sa chaîne YouTube</a>.</p>
+<p>La vidéo cherche le jeu indé le plus recommandé par les joueurs francophones sur Steam. Elle suit 143 jeux, mois par mois, de janvier 2010 à octobre 2026. Cette page donne de quoi vérifier un chiffre ou refaire la course.</p>
+<h2 id="ce-que-la-course-mesure">Ce que la course mesure</h2>
+<p>Pour chaque jeu et chaque fin de mois&nbsp;: le nombre d'avis positifs écrits en français depuis la sortie du jeu. Ce sont des comptes exacts donnés par l'API officielle de Steam, sans estimation. Seuls les achats faits sur Steam comptent, et les avis que Steam classe hors sujet sont comptés aussi.</p>
+<p>Le relevé a été fait du 28 novembre 2026 à 22 h 27 au 29 novembre à 15 h 59 (UTC). Aucun texte d'avis ni aucun nom d'auteur n'a été gardé&nbsp;: seulement des comptes.</p>
+<h2 id="classement">Le classement à la fin d'octobre 2026</h2>
+<p>Les 143 jeux de la course, rangés par nombre d'avis positifs écrits en français à la fin d'octobre 2026 (cumul depuis la sortie, d'après <a href="avis-fr-positifs.csv">avis-fr-positifs.csv</a>).</p>
+<div class="defil classement" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Jeu</th><th class="num">Avis positifs en français</th></tr></thead><tbody>
+<tr><td>1</td><td>Euro Truck Simulator 2</td><td class="num">31&#8239;595</td></tr>
+<tr><td>2</td><td>Rocket League</td><td class="num">30&#8239;213</td></tr>
+<tr><td>3</td><td>ARK: Survival Evolved</td><td class="num">26&#8239;286</td></tr>
+<tr><td>4</td><td>Clair Obscur: Expedition 33</td><td class="num">23&#8239;363</td></tr>
+<tr><td>5</td><td>Baldur&#x27;s Gate 3</td><td class="num">22&#8239;660</td></tr>
+<tr><td>6</td><td>Rust</td><td class="num">22&#8239;508</td></tr>
+<tr><td>7</td><td>Phasmophobia</td><td class="num">20&#8239;462</td></tr>
+<tr><td>8</td><td>Cyberpunk 2077</td><td class="num">17&#8239;385</td></tr>
+<tr><td>9</td><td>The Witcher 3: Wild Hunt</td><td class="num">15&#8239;658</td></tr>
+<tr><td>10</td><td>Dead by Daylight</td><td class="num">15&#8239;167</td></tr>
+<tr><td>11</td><td>Among Us</td><td class="num">14&#8239;529</td></tr>
+<tr><td>12</td><td>Terraria</td><td class="num">13&#8239;767</td></tr>
+<tr><td>13</td><td>Palworld</td><td class="num">13&#8239;503</td></tr>
+<tr><td>14</td><td>PUBG: BATTLEGROUNDS</td><td class="num">13&#8239;227</td></tr>
+<tr><td>15</td><td>Warframe</td><td class="num">13&#8239;157</td></tr>
+</tbody></table></div>
+<details><summary>Voir les 143 jeux</summary>
+<div class="defil classement" tabindex="0" role="region" aria-label="Classement"><table><thead><tr><th>Rang</th><th>Jeu</th><th class="num">Avis positifs en français</th></tr></thead><tbody>
+<tr><td>16</td><td>BeamNG.drive</td><td class="num">13&#8239;076</td></tr>
+<tr><td>17</td><td>The Forest</td><td class="num">12&#8239;567</td></tr>
+<tr><td>18</td><td>Arma 3</td><td class="num">12&#8239;512</td></tr>
+<tr><td>19</td><td>DayZ</td><td class="num">11&#8239;816</td></tr>
+<tr><td>20</td><td>The Binding of Isaac: Rebirth</td><td class="num">11&#8239;812</td></tr>
+<tr><td>21</td><td>War Thunder</td><td class="num">11&#8239;576</td></tr>
+<tr><td>22</td><td>Destiny 2</td><td class="num">11&#8239;572</td></tr>
+<tr><td>23</td><td>Lethal Company</td><td class="num">11&#8239;223</td></tr>
+<tr><td>24</td><td>No Man&#x27;s Sky</td><td class="num">11&#8239;181</td></tr>
+<tr><td>25</td><td>Brawlhalla</td><td class="num">11&#8239;064</td></tr>
+<tr><td>26</td><td>Project Zomboid</td><td class="num">10&#8239;916</td></tr>
+<tr><td>27</td><td>Fall Guys</td><td class="num">10&#8239;371</td></tr>
+<tr><td>28</td><td>Hollow Knight</td><td class="num">10&#8239;075</td></tr>
+<tr><td>29</td><td>Stardew Valley</td><td class="num">10&#8239;001</td></tr>
+<tr><td>30</td><td>Paladins</td><td class="num">9&#8239;937</td></tr>
+<tr><td>31</td><td>Unturned</td><td class="num">9&#8239;461</td></tr>
+<tr><td>32</td><td>Geometry Dash</td><td class="num">9&#8239;119</td></tr>
+<tr><td>33</td><td>R.E.P.O.</td><td class="num">8&#8239;906</td></tr>
+<tr><td>34</td><td>7 Days to Die</td><td class="num">8&#8239;790</td></tr>
+<tr><td>35</td><td>Raft</td><td class="num">8&#8239;681</td></tr>
+<tr><td>36</td><td>Ready or Not</td><td class="num">8&#8239;423</td></tr>
+<tr><td>37</td><td>Hades</td><td class="num">7&#8239;467</td></tr>
+<tr><td>38</td><td>Schedule I</td><td class="num">7&#8239;345</td></tr>
+<tr><td>39</td><td>Sons of the Forest</td><td class="num">7&#8239;253</td></tr>
+<tr><td>40</td><td>Mount &amp; Blade II: Bannerlord</td><td class="num">7&#8239;084</td></tr>
+<tr><td>41</td><td>Hollow Knight: Silksong</td><td class="num">6&#8239;874</td></tr>
+<tr><td>42</td><td>Deep Rock Galactic</td><td class="num">6&#8239;738</td></tr>
+<tr><td>43</td><td>Path of Exile</td><td class="num">6&#8239;705</td></tr>
+<tr><td>44</td><td>Outer Wilds</td><td class="num">6&#8239;294</td></tr>
+<tr><td>45</td><td>Undertale</td><td class="num">6&#8239;224</td></tr>
+<tr><td>46</td><td>Supermarket Simulator</td><td class="num">6&#8239;183</td></tr>
+<tr><td>47</td><td>Cities: Skylines</td><td class="num">6&#8239;050</td></tr>
+<tr><td>48</td><td>Scrap Mechanic</td><td class="num">5&#8239;960</td></tr>
+<tr><td>49</td><td>PEAK</td><td class="num">5&#8239;596</td></tr>
+<tr><td>50</td><td>Enshrouded</td><td class="num">5&#8239;518</td></tr>
+<tr><td>51</td><td>Vampire Survivors</td><td class="num">5&#8239;408</td></tr>
+<tr><td>52</td><td>American Truck Simulator</td><td class="num">5&#8239;338</td></tr>
+<tr><td>53</td><td>The Planet Crafter</td><td class="num">5&#8239;333</td></tr>
+<tr><td>54</td><td>RimWorld</td><td class="num">5&#8239;211</td></tr>
+<tr><td>55</td><td>Factorio</td><td class="num">5&#8239;183</td></tr>
+<tr><td>56</td><td>Stray</td><td class="num">4&#8239;911</td></tr>
+<tr><td>57</td><td>Hades II</td><td class="num">4&#8239;797</td></tr>
+<tr><td>58</td><td>Balatro</td><td class="num">4&#8239;785</td></tr>
+<tr><td>59</td><td>Celeste</td><td class="num">4&#8239;651</td></tr>
+<tr><td>60</td><td>Kerbal Space Program</td><td class="num">4&#8239;641</td></tr>
+<tr><td>61</td><td>Risk of Rain 2</td><td class="num">4&#8239;481</td></tr>
+<tr><td>62</td><td>Starbound</td><td class="num">4&#8239;459</td></tr>
+<tr><td>63</td><td>Space Engineers</td><td class="num">4&#8239;319</td></tr>
+<tr><td>64</td><td>Dispatch</td><td class="num">4&#8239;314</td></tr>
+<tr><td>65</td><td>Robocraft</td><td class="num">4&#8239;150</td></tr>
+<tr><td>66</td><td>Darkest Dungeon</td><td class="num">3&#8239;994</td></tr>
+<tr><td>67</td><td>Don&#x27;t Starve Together</td><td class="num">3&#8239;789</td></tr>
+<tr><td>68</td><td>Slay the Spire</td><td class="num">3&#8239;681</td></tr>
+<tr><td>69</td><td>Megabonk</td><td class="num">3&#8239;581</td></tr>
+<tr><td>70</td><td>Manor Lords</td><td class="num">3&#8239;576</td></tr>
+<tr><td>71</td><td>Wolcen: Lords of Mayhem</td><td class="num">3&#8239;534</td></tr>
+<tr><td>72</td><td>Dead Cells</td><td class="num">3&#8239;432</td></tr>
+<tr><td>73</td><td>FTL: Faster Than Light</td><td class="num">3&#8239;278</td></tr>
+<tr><td>74</td><td>Heroes &amp; Generals</td><td class="num">3&#8239;269</td></tr>
+<tr><td>75</td><td>Northgard</td><td class="num">3&#8239;154</td></tr>
+<tr><td>76</td><td>Mount &amp; Blade: Warband</td><td class="num">3&#8239;009</td></tr>
+<tr><td>77</td><td>Don&#x27;t Starve</td><td class="num">2&#8239;302</td></tr>
+<tr><td>78</td><td>Prison Architect</td><td class="num">2&#8239;283</td></tr>
+<tr><td>79</td><td>Chivalry: Medieval Warfare</td><td class="num">2&#8239;260</td></tr>
+<tr><td>80</td><td>Wartales</td><td class="num">2&#8239;238</td></tr>
+<tr><td>81</td><td>Grim Dawn</td><td class="num">2&#8239;173</td></tr>
+<tr><td>82</td><td>Hotline Miami</td><td class="num">2&#8239;034</td></tr>
+<tr><td>83</td><td>This War of Mine</td><td class="num">2&#8239;027</td></tr>
+<tr><td>84</td><td>The Walking Dead</td><td class="num">2&#8239;009</td></tr>
+<tr><td>85</td><td>Clicker Heroes</td><td class="num">1&#8239;986</td></tr>
+<tr><td>86</td><td>Outlast</td><td class="num">1&#8239;969</td></tr>
+<tr><td>87</td><td>Castle Crashers</td><td class="num">1&#8239;830</td></tr>
+<tr><td>88</td><td>Brotato</td><td class="num">1&#8239;765</td></tr>
+<tr><td>89</td><td>The Binding of Isaac</td><td class="num">1&#8239;720</td></tr>
+<tr><td>90</td><td>Plague Inc: Evolved</td><td class="num">1&#8239;622</td></tr>
+<tr><td>91</td><td>Inside</td><td class="num">1&#8239;613</td></tr>
+<tr><td>92</td><td>Enter the Gungeon</td><td class="num">1&#8239;464</td></tr>
+<tr><td>93</td><td>SpeedRunners</td><td class="num">1&#8239;422</td></tr>
+<tr><td>94</td><td>Papers, Please</td><td class="num">1&#8239;354</td></tr>
+<tr><td>95</td><td>Banished</td><td class="num">1&#8239;351</td></tr>
+<tr><td>96</td><td>Wakfu</td><td class="num">1&#8239;342</td></tr>
+<tr><td>97</td><td>No More Room in Hell</td><td class="num">1&#8239;331</td></tr>
+<tr><td>98</td><td>Limbo</td><td class="num">1&#8239;311</td></tr>
+<tr><td>99</td><td>Killing Floor</td><td class="num">1&#8239;301</td></tr>
+<tr><td>100</td><td>Super Meat Boy</td><td class="num">1&#8239;277</td></tr>
+<tr><td>101</td><td>Goat Simulator</td><td class="num">1&#8239;138</td></tr>
+<tr><td>102</td><td>The Stanley Parable</td><td class="num">1&#8239;106</td></tr>
+<tr><td>103</td><td>Trine 2</td><td class="num">1&#8239;036</td></tr>
+<tr><td>104</td><td>Rogue Legacy</td><td class="num">1&#8239;004</td></tr>
+<tr><td>105</td><td>To the Moon</td><td class="num">992</td></tr>
+<tr><td>106</td><td>Tabletop Simulator</td><td class="num">918</td></tr>
+<tr><td>107</td><td>Five Nights at Freddy&#x27;s</td><td class="num">898</td></tr>
+<tr><td>108</td><td>Orcs Must Die! 2</td><td class="num">825</td></tr>
+<tr><td>109</td><td>Plants vs. Zombies GOTY Edition</td><td class="num">734</td></tr>
+<tr><td>110</td><td>Realm of the Mad God</td><td class="num">720</td></tr>
+<tr><td>111</td><td>Trine</td><td class="num">695</td></tr>
+<tr><td>112</td><td>Amnesia: The Dark Descent</td><td class="num">687</td></tr>
+<tr><td>113</td><td>Transistor</td><td class="num">681</td></tr>
+<tr><td>114</td><td>Awesomenauts</td><td class="num">644</td></tr>
+<tr><td>115</td><td>Magicka</td><td class="num">634</td></tr>
+<tr><td>116</td><td>Fez</td><td class="num">614</td></tr>
+<tr><td>117</td><td>Natural Selection 2</td><td class="num">547</td></tr>
+<tr><td>118</td><td>Super Hexagon</td><td class="num">542</td></tr>
+<tr><td>119</td><td>Dungeon Defenders</td><td class="num">537</td></tr>
+<tr><td>120</td><td>Risk of Rain</td><td class="num">513</td></tr>
+<tr><td>121</td><td>Antichamber</td><td class="num">498</td></tr>
+<tr><td>122</td><td>Furi</td><td class="num">479</td></tr>
+<tr><td>123</td><td>The Escapists</td><td class="num">466</td></tr>
+<tr><td>124</td><td>Arma 2: Operation Arrowhead</td><td class="num">448</td></tr>
+<tr><td>125</td><td>Serious Sam 3: BFE</td><td class="num">430</td></tr>
+<tr><td>126</td><td>Sifu</td><td class="num">420</td></tr>
+<tr><td>127</td><td>Machinarium</td><td class="num">399</td></tr>
+<tr><td>128</td><td>Psychonauts</td><td class="num">387</td></tr>
+<tr><td>129</td><td>Sanctum 2</td><td class="num">386</td></tr>
+<tr><td>130</td><td>Spelunky</td><td class="num">380</td></tr>
+<tr><td>131</td><td>Gone Home</td><td class="num">331</td></tr>
+<tr><td>132</td><td>Absolver</td><td class="num">329</td></tr>
+<tr><td>133</td><td>Legend of Grimrock</td><td class="num">318</td></tr>
+<tr><td>134</td><td>Guns of Icarus Online</td><td class="num">307</td></tr>
+<tr><td>135</td><td>Shovel Knight</td><td class="num">300</td></tr>
+<tr><td>136</td><td>AudioSurf</td><td class="num">292</td></tr>
+<tr><td>137</td><td>Braid</td><td class="num">238</td></tr>
+<tr><td>138</td><td>VVVVVV</td><td class="num">230</td></tr>
+<tr><td>139</td><td>World of Goo</td><td class="num">213</td></tr>
+<tr><td>140</td><td>Torchlight</td><td class="num">198</td></tr>
+<tr><td>141</td><td>E.Y.E: Divine Cybermancy</td><td class="num">145</td></tr>
+<tr><td>142</td><td>Dear Esther</td><td class="num">120</td></tr>
+<tr><td>143</td><td>Cave Story+</td><td class="num">92</td></tr>
+</tbody></table></div>
+</details>
+<a class="discord" href="https://discord.gg/hKSByN9M9S">
+  <img src="/assets/icone-serveur-96.webp" width="96" height="96" alt="">
+  <span class="discord-texte">
+    <span class="discord-titre">Le Discord de Kavaliero</span>
+    <span class="discord-sous">Une idée de prochaine course&nbsp;? Viens la proposer.</span>
+  </span>
+  <svg class="curseur" viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v9H0zM1 1h1v7H1zM2 2h1v5H2zM3 3h1v3H3zM4 4h1v1H4z" fill="#7B2433"/></svg>
+</a>
+<h2 id="les-fichiers">Les fichiers</h2>
+<div class="defil fichiers" tabindex="0" role="region" aria-label="Tableau défilant"><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="avis-fr-positifs.csv"><code>avis-fr-positifs.csv</code></a></td>
+<td>Une ligne par jeu et par mois&nbsp;: <code>appid</code>, <code>jeu</code>, <code>mois</code>, <code>avis</code> (le cumul à la fin du mois) et <code>lu_le</code> (l'heure de lecture, UTC). 152 jeux&nbsp;: les 143 de la course et 9 jeux écartés par la règle, relevés pour pouvoir en parler (Garry's Mod, Valheim, Satisfactory, Subnautica, V Rising, Human Fall Flat, Road 96, Spiral Knights, Z1 Battle Royale).</td>
+</tr>
+<tr>
+<td><a href="avis-fr-positifs.json"><code>avis-fr-positifs.json</code></a></td>
+<td>Les mêmes comptes, avec les paramètres de l'appel et, pour chaque jeu, les heures de lecture et le total au moment de la lecture.</td>
+</tr>
+<tr>
+<td><a href="avis-positifs-toutes-langues-2026-10.json"><code>avis-positifs-toutes-langues-2026-10.json</code></a></td>
+<td>Les avis positifs de toutes les langues à la fin d'octobre 2026, pour 53 jeux du haut du classement. Il sert à calculer la part du français dans les avis d'un jeu.</td>
+</tr>
+<tr>
+<td><a href="regle-jeu-par-jeu.md"><code>regle-jeu-par-jeu.md</code></a></td>
+<td>Les 155 jeux examinés, avec le verdict, sa raison et ses sources.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="refaire-un-compte">Refaire un compte</h2>
+<p>Un seul appel suffit, sans clé&nbsp;:</p>
+<pre><code class="language-text">https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/?appid=105600&amp;languages%5B0%5D=french&amp;review_type=1&amp;purchase_type=1&amp;filter_offtopic_activity=false&amp;filter=1&amp;num_per_page=1&amp;date_range_start=1&amp;date_range_end=1383263999
+</code></pre>
+<p><code>appid</code> est le numéro du jeu sur Steam (105600 pour Terraria). <code>date_range_end</code> est la dernière seconde du mois, en temps Unix et en UTC (ici le 31 octobre 2013 à 23 h 59 min 59 s). Le compte se lit dans <code>response.total_matching</code>. Le relevé donnait 315 pour Terraria à cette date. Pour les avis de toutes les langues, remplacer <code>french</code> par <code>all</code>.</p>
+<h2 id="les-limites">Les limites</h2>
+<ul>
+<li>Avant le 25 novembre 2013, Steam n'avait que des recommandations. Elles ont été converties en évaluations ce jour-là&nbsp;: le début de la course compte ces recommandations.</li>
+<li>Un avis supprimé depuis n'est plus compté, et un avis modifié compte à sa date d'origine. La course montre donc les avis encore en ligne le jour du relevé, pas l'état exact de chaque mois passé. Un écart de quelques avis, comme les sept de février 2026, peut bouger d'un relevé à l'autre.</li>
+<li>La langue d'un avis est celle que Steam lui attribue. La documentation de l'API ne dit pas comment Steam la détermine.</li>
+<li>Steam seulement&nbsp;: rien des autres boutiques ni des consoles.</li>
+</ul>
+<h2 id="la-regle">La règle</h2>
+<p>Un jeu entre dans la course si, à sa première sortie sur Steam (accès anticipé compris), son studio n'était pas détenu en majorité par un groupe (éditeur, constructeur, plateforme), et si le jeu était édité par le studio lui-même ou par un éditeur indépendant. La taille du studio ne compte pas. Dans le doute, le jeu reste dehors.</p>
+<p>155 jeux ont été examinés et 143 retenus. Le détail est dans <a href="regle/"><code>regle-jeu-par-jeu.md</code></a>. Pour n'oublier personne, 794 jeux ont aussi été relevés à chaque fin d'année, et ceux qui pouvaient entrer dans les quinze premiers ont été examinés.</p>
+<p>Trois verdicts se discutent&nbsp;:</p>
+<ul>
+<li><strong>ARK: Survival Evolved entre.</strong> À sa sortie en accès anticipé, le 2 juin 2015, sa page Steam donne Studio Wildcard pour éditeur. Le rachat du studio par la famille du fondateur de Snail est déposé au registre de Floride en décembre 2015, six mois après.</li>
+<li><strong>Z1 Battle Royale reste dehors.</strong> Sorti seul en février 2016, il passerait. Mais son mode battle royale était déjà vendu en janvier 2015 dans H1Z1, édité par Sony Online Entertainment, qui appartenait encore à Sony.</li>
+<li><strong>The Witcher 3 et Cyberpunk 2077 entrent.</strong> CD PROJEKT, coté à Varsovie sans actionnaire majoritaire, a édité ses jeux lui-même. La même société possède GOG, une boutique de jeux&nbsp;: GOG est sa filiale, pas son propriétaire.</li>
+</ul>
+<div class="sources"><h2 id="les-sources">Les sources</h2>
+<p>Lues les 28 et 29 novembre 2026.</p>
+<ul>
+<li><strong>L'API</strong>&nbsp;: documentation de Valve, <a href="https://partner.steamgames.com/doc/webapi/IUserReviewsService">https://partner.steamgames.com/doc/webapi/IUserReviewsService</a></li>
+<li><strong>Les recommandations depuis 2010 et les évaluations du 25 novembre 2013</strong>&nbsp;: annonce de Valve, <a href="https://store.steampowered.com/news/11953/">https://store.steampowered.com/news/11953/</a></li>
+<li><strong>Torchlight sur Steam le 27 octobre 2009</strong>&nbsp;: blog de Runic Games, <a href="https://www.runicgames.com/blog/2009/10/13/breaking-torchlight-available-on-steam-starting-oct-27/">https://www.runicgames.com/blog/2009/10/13/breaking-torchlight-available-on-steam-starting-oct-27/</a></li>
+<li><strong>Killing Floor</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Killing_Floor_(video_game)">https://en.wikipedia.org/wiki/Killing_Floor_(video_game)</a></li>
+<li><strong>Terraria traduit en français le 17 janvier 2012</strong>&nbsp;: annonce Steam, <a href="https://store.steampowered.com/news/7181">https://store.steampowered.com/news/7181</a></li>
+<li><strong>Terraria, plus de 200 000 exemplaires en neuf jours, d'après Re-Logic</strong>&nbsp;: Game Developer, 25 mai 2011, <a href="https://gamedeveloper.com/business/2d-word-of-mouth-hit-em-terraria-em-sells-200k-in-nine-days">https://gamedeveloper.com/business/2d-word-of-mouth-hit-em-terraria-em-sells-200k-in-nine-days</a></li>
+<li><strong>Super Meat Boy, The Binding of Isaac, The Walking Dead</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Super_Meat_Boy">https://en.wikipedia.org/wiki/Super_Meat_Boy</a> , <a href="https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)">https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)</a> et <a href="https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)">https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)</a></li>
+<li><strong>Les accès anticipés de décembre 2013</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Starbound">https://en.wikipedia.org/wiki/Starbound</a> et <a href="https://en.wikipedia.org/wiki/DayZ_(video_game)">https://en.wikipedia.org/wiki/DayZ_(video_game)</a> ; pour Rust, Game Developer, 3 janvier 2014, <a href="https://gamedeveloper.com/business/-i-garry-s-mod-i-creator-finds-unexpected-success-with-new-game-i-rust-i-">https://gamedeveloper.com/business/-i-garry-s-mod-i-creator-finds-unexpected-success-with-new-game-i-rust-i-</a></li>
+<li><strong>DayZ, Dean Hall, 172 500 exemplaires en 24 heures</strong>&nbsp;: Wikipédia (lien ci-dessus), d'après IGN, GameFront et la BBC. Golden Joystick 2014&nbsp;: <a href="https://en.wikipedia.org/wiki/Golden_Joystick_Awards">https://en.wikipedia.org/wiki/Golden_Joystick_Awards</a></li>
+<li><strong>The Forest et Arma 3</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/The_Forest_(video_game)">https://en.wikipedia.org/wiki/The_Forest_(video_game)</a> et <a href="https://en.wikipedia.org/wiki/Arma_3">https://en.wikipedia.org/wiki/Arma_3</a></li>
+<li><strong>Unturned</strong>&nbsp;: Kotaku, 10 juillet 2014, <a href="https://kotaku.com/the-story-behind-unturned-one-of-steams-newest-top-gam-1603042968">https://kotaku.com/the-story-behind-unturned-one-of-steams-newest-top-gam-1603042968</a> ; 62 450 joueurs en même temps en juillet 2014, SteamCharts, <a href="https://steamcharts.com/app/304930">https://steamcharts.com/app/304930</a></li>
+<li><strong>Rocket League, sorti le 7 juillet 2015</strong>&nbsp;: blog PlayStation, <a href="https://blog.playstation.com/2015/07/07/rocket-league-out-today-free-for-ps-plus-members/">https://blog.playstation.com/2015/07/07/rocket-league-out-today-free-for-ps-plus-members/</a></li>
+<li><strong>Les Steam Awards et les avis de novembre</strong>&nbsp;: Engadget, 23 novembre 2016, <a href="https://www.engadget.com/2016/11/23/steam-awards/">https://www.engadget.com/2016/11/23/steam-awards/</a> ; Valve, 19 décembre 2016, <a href="https://store.steampowered.com/news/26415">https://store.steampowered.com/news/26415</a> ; les règles de 2026, <a href="https://store.steampowered.com/steamawards/nominations/2026/">https://store.steampowered.com/steamawards/nominations/2026/</a> ; pour 2016, un message de joueur sur le forum Steam, <a href="https://steamcommunity.com/discussions/forum/1/154641879446676317/">https://steamcommunity.com/discussions/forum/1/154641879446676317/</a> . C'est une hypothèse, et la vidéo la donne comme telle.</li>
+<li><strong>La nouvelle bibliothèque du 30 octobre 2019</strong>&nbsp;: Valve, <a href="https://store.steampowered.com/news/55600">https://store.steampowered.com/news/55600</a> . 17 000 puis 70 000 évaluations par jour&nbsp;: Valve, bilan 2019 de Steam, <a href="https://steamcommunity.com/groups/steamworks/announcements/detail/1697229969000435735">https://steamcommunity.com/groups/steamworks/announcements/detail/1697229969000435735</a></li>
+<li><strong>2020, 50 % d'heures de jeu en plus</strong>&nbsp;: Engadget, d'après le bilan 2020 de Valve, <a href="https://www.engadget.com/valve-steam-stats-2020-hours-played-player-numbers-194536885.html">https://www.engadget.com/valve-steam-stats-2020-hours-played-player-numbers-194536885.html</a></li>
+<li><strong>Fall Guys, Among Us et Phasmophobia</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Fall_Guys">https://en.wikipedia.org/wiki/Fall_Guys</a> , <a href="https://en.wikipedia.org/wiki/Among_Us">https://en.wikipedia.org/wiki/Among_Us</a> et <a href="https://en.wikipedia.org/wiki/Phasmophobia_(video_game)">https://en.wikipedia.org/wiki/Phasmophobia_(video_game)</a> ; le kit presse d'Innersloth, <a href="https://innersloth.com/press-kit-among-us">https://innersloth.com/press-kit-among-us</a></li>
+<li><strong>Rocket League gratuit le 23 septembre 2020, Psyonix racheté par Epic Games en 2019</strong>&nbsp;: Gematsu, <a href="https://www.gematsu.com/2020/09/rocket-league-free-to-play-launches-september-23">https://www.gematsu.com/2020/09/rocket-league-free-to-play-launches-september-23</a> ; Wikipédia, <a href="https://en.wikipedia.org/wiki/Psyonix">https://en.wikipedia.org/wiki/Psyonix</a> et <a href="https://en.wikipedia.org/wiki/Rocket_League">https://en.wikipedia.org/wiki/Rocket_League</a></li>
+<li><strong>Cyberpunk 2077 et Baldur's Gate 3</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Cyberpunk_2077">https://en.wikipedia.org/wiki/Cyberpunk_2077</a> et <a href="https://en.wikipedia.org/wiki/Baldur%27s_Gate_3">https://en.wikipedia.org/wiki/Baldur%27s_Gate_3</a></li>
+<li><strong>Euro Truck Simulator 2</strong>&nbsp;: blog de SCS Software. Plus de 13 millions d'exemplaires en dix ans, 17 octobre 2022, <a href="https://blog.scssoft.com/2022/10/euro-truck-simulator-2s-10th-anniversary.html">https://blog.scssoft.com/2022/10/euro-truck-simulator-2s-10th-anniversary.html</a> ; l'arrivée sur Steam en janvier 2013, <a href="https://blog.scssoft.com/2013/01/at-last.html">https://blog.scssoft.com/2013/01/at-last.html</a> et l'annonce de Valve, <a href="https://store.steampowered.com/news/9478">https://store.steampowered.com/news/9478</a> ; la mise à jour 1.62 du 5 novembre 2026, <a href="https://blog.scssoft.com/2026/11/euro-truck-simulator-2-162-update.html">https://blog.scssoft.com/2026/11/euro-truck-simulator-2-162-update.html</a></li>
+<li><strong>Clair Obscur: Expedition 33 et Sandfall Interactive</strong>&nbsp;: Wikipédia, <a href="https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33">https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33</a> et <a href="https://en.wikipedia.org/wiki/Sandfall_Interactive">https://en.wikipedia.org/wiki/Sandfall_Interactive</a> ; les Game Awards 2025, Gematsu, <a href="https://www.gematsu.com/2025/12/the-game-awards-2025-winners-announced">https://www.gematsu.com/2025/12/the-game-awards-2025-winners-announced</a> , et Video Games Chronicle, <a href="https://www.videogameschronicle.com/news/the-game-awards-2025-complete-list-of-winners-as-clair-obscur-wins-game-of-the-year-and-sets-a-new-record-for-awards">https://www.videogameschronicle.com/news/the-game-awards-2025-complete-list-of-winners-as-clair-obscur-wins-game-of-the-year-and-sets-a-new-record-for-awards</a></li>
+<li><strong>Les cas discutés de la règle.</strong> ARK&nbsp;: formulaire S-1/A de Snail à la SEC, 2022, <a href="https://www.sec.gov/Archives/edgar/data/1886894/000110465922111604/tm2128835-16_s1a.htm">https://www.sec.gov/Archives/edgar/data/1886894/000110465922111604/tm2128835-16_s1a.htm</a> ; registre des sociétés de Floride (Wildcard Properties, LLC, n° L14000161311) ; mmos.com, 31 janvier 2017, <a href="https://mmos.com/news/snail-games-usa-acquired-studio-wildcard-developer-of-ark-in-december-2015">https://mmos.com/news/snail-games-usa-acquired-studio-wildcard-developer-of-ark-in-december-2015</a> . Z1 Battle Royale&nbsp;: page Steam de H1Z1 archivée le 16 janvier 2015, <a href="https://web.archive.org/web/20150116090953/http://store.steampowered.com/app/295110/">https://web.archive.org/web/20150116090953/http://store.steampowered.com/app/295110/</a> ; Gematsu, 2 février 2015, <a href="https://www.gematsu.com/2015/02/sony-online-entertainment-acquired-columbus-nova">https://www.gematsu.com/2015/02/sony-online-entertainment-acquired-columbus-nova</a> . CD PROJEKT&nbsp;: ses rapports courants 2/2015 et 11/2020. Larian&nbsp;: registre irlandais, par Solocheck, <a href="https://www.solocheck.ie/Irish-Company/Larian-Group-Holdings-Limited-634719">https://www.solocheck.ie/Irish-Company/Larian-Group-Holdings-Limited-634719</a> . Bohemia Interactive&nbsp;: registre du commerce tchèque, <a href="https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=298178&amp;typ=UPLNY">https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=298178&amp;typ=UPLNY</a></li>
+<li><strong>La part du français</strong>&nbsp;: <a href="avis-positifs-toutes-langues-2026-10.json"><code>avis-positifs-toutes-langues-2026-10.json</code></a>. Clair Obscur doublé en français&nbsp;: API de la boutique Steam, <a href="https://store.steampowered.com/api/appdetails?appids=1903340&amp;l=english">https://store.steampowered.com/api/appdetails?appids=1903340&amp;l=english</a> . Vitality championne du monde en 2019 et en 2023&nbsp;: Gfinity, 24 juin 2019, <a href="https://www.gfinityesports.com/esports-news/team-vitality-win-the-rlcs-season-7-world-championship-highlights/">https://www.gfinityesports.com/esports-news/team-vitality-win-the-rlcs-season-7-world-championship-highlights/</a> ; Gamewave, 24 juin 2019, <a href="https://gamewave.fr/rocket-league/rocket-league-les-renault-vitality-remportent-la-rocket-league-world-championship/">https://gamewave.fr/rocket-league/rocket-league-les-renault-vitality-remportent-la-rocket-league-world-championship/</a> ; communiqué de Vitality, 2023, <a href="https://vitality.gg/en/blogs/presse/team-vitality-remporte-les-rlcs-world-championship-2023">https://vitality.gg/en/blogs/presse/team-vitality-remporte-les-rlcs-world-championship-2023</a></li>
+</ul>
+<p>Chaque jeu a aussi ses propres sources dans <a href="regle/"><code>regle-jeu-par-jeu.md</code></a>.</p>
+</div><div class="images"><h2 id="les-images">Les images</h2>
+<p>Les 62 images de la vidéo viennent des pages Steam des jeux&nbsp;: un logo ou une image d'en-tête par barre, et six captures. Chacune appartient à son ayant droit.</p>
+<ul>
+<li>Torchlight © Runic Games&nbsp;: logo</li>
+<li>Braid © Number None (Jonathan Blow)&nbsp;: en-tête</li>
+<li>Mount &amp; Blade: Warband © TaleWorlds Entertainment&nbsp;: logo</li>
+<li>Trine © Frozenbyte&nbsp;: logo</li>
+<li>AudioSurf © Invisible Handlebar (Dylan Fitterer)&nbsp;: logo</li>
+<li>Killing Floor © Tripwire Interactive&nbsp;: logo</li>
+<li>Machinarium © Amanita Design&nbsp;: logo</li>
+<li>VVVVVV © Terry Cavanagh&nbsp;: logo</li>
+<li>Amnesia: The Dark Descent © Frictional Games&nbsp;: logo</li>
+<li>Plants vs. Zombies GOTY Edition © PopCap Games&nbsp;: logo</li>
+<li>World of Goo © 2D Boy&nbsp;: logo</li>
+<li>Super Meat Boy © Team Meat&nbsp;: logo</li>
+<li>Psychonauts © Double Fine Productions&nbsp;: logo</li>
+<li>Magicka © Arrowhead Game Studios&nbsp;: logo</li>
+<li>Arma 2: Operation Arrowhead © Bohemia Interactive&nbsp;: logo</li>
+<li>Terraria © Re-Logic&nbsp;: logo</li>
+<li>Limbo © Playdead&nbsp;: logo</li>
+<li>E.Y.E: Divine Cybermancy © Streum On Studio&nbsp;: logo</li>
+<li>Dungeon Defenders © Trendy Entertainment (devenu Chromatic Games)&nbsp;: logo</li>
+<li>The Binding of Isaac © Edmund McMillen et Florian Himsl&nbsp;: logo</li>
+<li>Legend of Grimrock © Almost Human Games&nbsp;: en-tête</li>
+<li>Trine 2 © Frozenbyte&nbsp;: logo</li>
+<li>The Walking Dead © Telltale Games&nbsp;: logo</li>
+<li>Chivalry: Medieval Warfare © Torn Banner Studios&nbsp;: logo</li>
+<li>Natural Selection 2 © Unknown Worlds Entertainment&nbsp;: logo</li>
+<li>Warframe © Digital Extremes&nbsp;: logo</li>
+<li>Don't Starve © Klei Entertainment&nbsp;: logo</li>
+<li>FTL: Faster Than Light © Subset Games&nbsp;: logo</li>
+<li>Hotline Miami © Dennaton Games&nbsp;: logo</li>
+<li>Starbound © Chucklefish&nbsp;: logo</li>
+<li>DayZ © Bohemia Interactive&nbsp;: logo et capture</li>
+<li>Rogue Legacy © Cellar Door Games&nbsp;: logo</li>
+<li>Arma 3 © Bohemia Interactive&nbsp;: logo et capture</li>
+<li>Rust © and TM Facepunch Studios Limited&nbsp;: logo</li>
+<li>Path of Exile © Grinding Gear Games&nbsp;: logo</li>
+<li>War Thunder © Gaijin Entertainment&nbsp;: logo</li>
+<li>Space Engineers © Keen Software House&nbsp;: logo</li>
+<li>Unturned © Smartly Dressed Games&nbsp;: logo et capture</li>
+<li>The Forest © Endnight Games Ltd&nbsp;: logo</li>
+<li>Euro Truck Simulator 2 © SCS Software s.r.o.&nbsp;: logo et capture</li>
+<li>Robocraft © Freejam&nbsp;: logo</li>
+<li>ARK: Survival Evolved © Studio Wildcard&nbsp;: logo</li>
+<li>Rocket League © Psyonix LLC / Epic Games&nbsp;: logo et capture</li>
+<li>The Witcher 3: Wild Hunt © CD Projekt Red&nbsp;: logo</li>
+<li>The Binding of Isaac: Rebirth © Edmund McMillen / Nicalis&nbsp;: logo</li>
+<li>Paladins © Hi-Rez Studios&nbsp;: logo</li>
+<li>PUBG: Battlegrounds © PUBG Corporation (Bluehole)&nbsp;: logo</li>
+<li>Brawlhalla © Blue Mammoth Games / Ubisoft&nbsp;: logo</li>
+<li>Dead by Daylight © Behaviour Interactive&nbsp;: logo</li>
+<li>Fall Guys © Mediatonic Limited&nbsp;: logo</li>
+<li>Among Us © Innersloth LLC&nbsp;: logo</li>
+<li>Phasmophobia © Kinetic Games&nbsp;: logo</li>
+<li>Cyberpunk 2077 © CD Projekt Red&nbsp;: logo</li>
+<li>Baldur's Gate 3 © Larian Studios&nbsp;: logo</li>
+<li>Clair Obscur: Expedition 33 © Sandfall Interactive / Kepler Interactive&nbsp;: logo et capture</li>
+<li>Palworld © Pocketpair, Inc.&nbsp;: logo</li>
+</ul>
+</div><h2 id="la-musique">La musique</h2>
+<p>Un instrumental lo-fi créé avec Suno.</p>
+<a class="discord" href="https://discord.gg/hKSByN9M9S">
+  <img src="/assets/icone-serveur-96.webp" width="96" height="96" alt="">
+  <span class="discord-texte">
+    <span class="discord-titre">Le Discord de Kavaliero</span>
+    <span class="discord-sous">Une idée de prochaine course&nbsp;? Viens la proposer.</span>
+  </span>
+  <svg class="curseur" viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v9H0zM1 1h1v7H1zM2 2h1v5H2zM3 3h1v3H3zM4 4h1v1H4z" fill="#7B2433"/></svg>
+</a>
+<h2 id="mentions">Mentions</h2>
+<p>Ni cette page ni la vidéo ne sont affiliées à Valve ou aux studios cités, ni approuvées par eux. Steam est une marque de Valve Corporation. Les données viennent de l'API web de Steam et sont données telles quelles, sans garantie. Les noms et les logos des jeux appartiennent à leurs propriétaires.</p>
+<p>Tu vois une erreur&nbsp;? Dis-le en commentaire de la vidéo, avec ta source.</p>
+<p><a href="/">Kavaliero&nbsp;: kavaliero.fr</a></p></main>
+<footer class="pied page"><a class="domaine" href="/">kavaliero.fr</a></footer>
+</body>
+</html>

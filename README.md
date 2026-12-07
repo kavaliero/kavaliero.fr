@@ -12,6 +12,7 @@ La page de liens de Kavaliero, dans la DA « Heure dorée ». Un site statique :
 | `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | l'icône d'onglet et d'écran d'accueil (l'écu au K du serveur) |
 | `medias/` | images et vidéos publiques des posts réseaux (Threads, Bluesky, TikTok, Reels) : Metricool ne programme qu'un média en ligne |
 | `og-image.jpg` | l'aperçu affiché quand on colle le lien sur Discord, X, etc. (1200 × 630) |
+| `courses/` | les pages de données des courses de barres de la chaîne (méthode, sources, fichiers à télécharger). `courses/jeux-indes/` : la course des avis en français sur Steam, avec `regle/` pour la règle jeu par jeu. Générées par script depuis le dossier de publication de la vidéo, hors de ce dépôt. |
 
 ## Modifier un lien
 

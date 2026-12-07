@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La règle, jeu par jeu | Kavaliero</title>
+<meta name="description" content="Les 155 jeux examinés pour la course des avis en français sur Steam, avec le verdict, sa raison et ses sources.">
+<link rel="canonical" href="https://kavaliero.fr/courses/jeux-indes/regle/">
+<meta name="theme-color" content="#1E1B3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Kavaliero">
+<meta property="og:url" content="https://kavaliero.fr/courses/jeux-indes/regle/">
+<meta property="og:title" content="La règle, jeu par jeu | Kavaliero">
+<meta property="og:description" content="Les 155 jeux examinés pour la course des avis en français sur Steam, avec le verdict, sa raison et ses sources.">
+<meta property="og:image" content="https://kavaliero.fr/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/new-rocker.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Jersey 10"; src: url("/fonts/jersey10.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15"; src: url("/fonts/jersey15.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "New Rocker"; src: url("/fonts/new-rocker.woff2") format("woff2"); font-display: swap; }
+
+/* Palette « Heure dorée ». Les polices Jersey ne sont nettes qu'aux multiples de leur grille&nbsp;:
+   Jersey 10 à 18.667px ou 37.333px, Jersey 15 à 27px. Ne pas changer ces tailles au hasard. */
+:root {
+  --nuit: #1E1B3A; --crepuscule: #2E2350; --violet: #4A2C63; --prune: #6E3570; --rose: #9A4170;
+  --corail: #E0745F; --orange: #F09A5B; --or: #F7BE6A; --lumiere: #FCDD8E; --acier: #7FA0C8; --vin: #7B2433;
+  --encre: #120F2A; --survol: #3A2D63; --texte: #E7D9EE; --doux: #C9B8D8; --discret: #A894B8;
+  --lecture: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--nuit); }
+body { margin: 0; background: var(--nuit); color: var(--texte); font-family: var(--lecture); font-size: 17px; line-height: 1.65; overflow-wrap: break-word; }
+a { color: var(--lumiere); text-decoration: underline; text-decoration-color: var(--prune); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--or); }
+a:focus-visible { outline: 3px solid var(--lumiere); outline-offset: 3px; }
+img { display: block; }
+
+.page { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.haut { padding: 18px 0 0; }
+.retour { display: inline-block; font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--doux); text-decoration: none; padding: 10px 0; }
+.retour:hover { color: var(--lumiere); }
+h1 { margin: 10px 0 16px; font-family: "New Rocker", serif; font-weight: 400; font-size: 34px; line-height: 1.2; color: var(--or); text-shadow: 0 3px 0 var(--prune); text-wrap: balance; }
+h2 { margin: 44px 0 12px; padding-top: 22px; border-top: 2px solid var(--crepuscule); font-family: "New Rocker", serif; font-weight: 400; font-size: 27px; line-height: 1.25; color: var(--or); }
+h1 + p { font-size: 18px; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--corail); }
+strong { color: var(--lumiere); font-weight: 600; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88em; background: var(--crepuscule); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0 0 16px; padding: 14px 16px; overflow-x: auto; background: var(--encre); border: 2px solid var(--violet); border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: 14px; line-height: 1.5; white-space: pre; overflow-wrap: normal; }
+.defil { margin: 0 0 18px; overflow-x: auto; border: 2px solid var(--violet); border-radius: 4px; background: var(--encre); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--crepuscule); }
+th { font-family: "Jersey 10", monospace; font-weight: 400; font-size: 18.667px; line-height: 20px; color: var(--or); background: var(--crepuscule); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.classement td:first-child, .classement th:first-child { width: 3.2em; text-align: right; color: var(--discret); }
+.fichiers table { min-width: 560px; }
+.regle-table table { min-width: 1500px; font-size: 14px; }
+.regle-table td:nth-child(8) { min-width: 380px; }
+.regle-table td:nth-child(9) { min-width: 300px; }
+details { margin: 0 0 18px; }
+summary { cursor: pointer; display: inline-block; padding: 10px 14px; font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--lumiere);
+  background: var(--crepuscule); border: 2px solid var(--encre); box-shadow: inset 0 2px 0 var(--violet); }
+summary:hover { border-color: var(--or); background: var(--survol); }
+summary:focus-visible { outline: 3px solid var(--lumiere); outline-offset: 3px; }
+details[open] summary { margin-bottom: 12px; }
+.sources li, .images li { font-size: 15.5px; line-height: 1.55; }
+.images ul { columns: 1; }
+
+/* Bloc Discord, repris de l'accueil */
+.discord { display: flex; align-items: center; gap: 12px; margin: 30px 0; padding: 10px 14px 12px; text-align: left; text-decoration: none;
+  background: var(--or); border: 2px solid var(--encre); box-shadow: inset 0 2px 0 var(--lumiere), inset 0 -4px 0 var(--corail); }
+.discord:hover { background: var(--lumiere); }
+.discord img { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--vin); }
+.discord-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1; }
+.discord-titre { font-family: "Jersey 10", monospace; font-size: 37.333px; line-height: 36px; color: var(--nuit); }
+.discord-sous { font-family: "Jersey 10", monospace; font-size: 18.667px; line-height: 20px; color: var(--violet); }
+.discord .curseur { display: none; width: 10px; height: 18px; flex-shrink: 0; }
+
+.pied { margin-top: 44px; padding: 18px 0 34px; border-top: 2px solid var(--crepuscule); }
+.domaine { font-family: "New Rocker", serif; font-size: 22px; line-height: 26px; color: var(--or); text-decoration: none; }
+
+@media (min-width: 600px) {
+  body { font-size: 18px; }
+  h1 { font-size: 46px; }
+  h2 { font-size: 32px; }
+  .discord .curseur { display: block; }
+  .images ul { columns: 2; column-gap: 28px; }
+  .images li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="haut"><a class="retour" href="../">&larr; Les données de la course</a></div>
+<h1>La règle, jeu par jeu</h1>
+
+<p>La règle de la course&nbsp;: un jeu compte si, à sa première sortie sur Steam (accès anticipé compris), son studio n'était pas détenu en majorité par un groupe (éditeur, constructeur, plateforme), et si le jeu était édité par le studio lui-même ou par un éditeur indépendant. La taille du studio ne compte pas. Dans le doute, le jeu reste dehors.</p>
+<p>155 jeux examinés, 143 retenus. Chaque ligne donne le verdict, sa raison et ses sources. Vérifié le 29 novembre 2026.</p>
+<p>Tu vois une erreur&nbsp;? Dis-le en commentaire de la vidéo, avec ta source.</p>
+<div class="defil regle-table" tabindex="0" role="region" aria-label="Tableau défilant"><table>
+<thead>
+<tr>
+<th>Jeu</th>
+<th>Année</th>
+<th>Studio</th>
+<th>Pays</th>
+<th>Éditeur à la sortie</th>
+<th>Verdict</th>
+<th>Retenu</th>
+<th>Raison</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balatro</td>
+<td>2024</td>
+<td>LocalThunk</td>
+<td>CA</td>
+<td>Playstack</td>
+<td>cas limite</td>
+<td>oui</td>
+<td>LocalThunk est indépendant ; l'éditeur, Playstack, est détenu à 84,5 % depuis 2019 par TruFin, holding financier coté à Londres, sans groupe du jeu vidéo au-dessus. Gardé.</td>
+<td><a href="https://en.wikipedia.org/wiki/Balatro">Balatro, Wikipédia</a>, <a href="https://investgame.net/news/trufin-playstack-strategic-exit-to-integrated-media-company/">TruFin et Playstack, InvestGame</a>, <a href="https://videogameschronicle.com/news/balatro-owner-playstack-sold-to-parent-company-of-fandom-gamespot/">Balatro owner Playstack sold, Video Games Chronicle</a></td>
+</tr>
+<tr>
+<td>Outer Wilds</td>
+<td>2020</td>
+<td>Mobius Digital</td>
+<td>US</td>
+<td>Annapurna Interactive</td>
+<td>cas limite</td>
+<td>oui</td>
+<td>Mobius Digital est indépendant ; l'éditeur, Annapurna Interactive, est la branche jeux d'Annapurna Pictures, société privée de Megan Ellison, sans groupe du jeu vidéo au-dessus. Gardé.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=753640&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Outer Wilds</a>, <a href="https://en.wikipedia.org/wiki/Outer_Wilds">Outer Wilds, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Mobius_Digital">Mobius Digital, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Annapurna_Interactive">Annapurna Interactive, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Annapurna_Pictures">Annapurna Pictures, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Stray</td>
+<td>2022</td>
+<td>BlueTwelve Studio</td>
+<td>FR</td>
+<td>Annapurna Interactive</td>
+<td>cas limite</td>
+<td>oui</td>
+<td>BlueTwelve Studio est indépendant ; l'éditeur, Annapurna Interactive, est la branche jeux d'Annapurna Pictures, société privée de Megan Ellison, sans groupe du jeu vidéo au-dessus. Gardé.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=1332010&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Stray</a>, [Stray, Wikipédia (en)](https://en.wikipedia.org/wiki/Stray_(video_game%29), <a href="https://en.wikipedia.org/wiki/BlueTwelve_Studio">BlueTwelve Studio, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Annapurna_Interactive">Annapurna Interactive, Wikipédia (en)</a>, <a href="https://medvallee.eolas-65.montpellier.fr/en/actualites/montpellier-peak-showcasing-french-creativity-international-stage">Ville de Montpellier, Montpellier au sommet</a></td>
+</tr>
+<tr>
+<td>7 Days to Die</td>
+<td>2013</td>
+<td>The Fun Pimps</td>
+<td>US</td>
+<td>The Fun Pimps (Steam&nbsp;: The Fun Pimps Entertainment LLC)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>En accès anticipé le 13 décembre 2013, développé et édité sur PC par The Fun Pimps, studio américain sans groupe ; Behaviour Interactive ne l'a racheté que le 24 mars 2026.</td>
+<td><a href="https://en.wikipedia.org/wiki/7_Days_to_Die">7 Days to Die, Wikipédia</a>, <a href="https://www.gematsu.com/2026/03/behaviour-interactive-acquires-the-fun-pimps">Behaviour Interactive acquires The Fun Pimps, Gematsu</a>, <a href="https://media.bhvr.com/fun-pimps-partnership/">Behaviour Interactive partners with The Fun Pimps, salle de presse Behaviour</a>, <a href="https://gamesbeat.com/behaviour-acquires-the-fun-pimps-creators-of-7-days-to-die/">Behaviour acquires The Fun Pimps, GamesBeat</a>, <a href="https://www.gamesmarket.global/behaviour-interactive-acquired-the-fun-pimps/">Behaviour acquires The Fun Pimps, Games Market</a>, <a href="https://thefunpimps.com">The Fun Pimps, site officiel</a>, <a href="https://store.steampowered.com/api/appdetails?appids=251570&amp;l=french">API boutique Steam, 7 Days to Die (appdetails)</a></td>
+</tr>
+<tr>
+<td>Absolver</td>
+<td>2017</td>
+<td>Sloclap</td>
+<td>FR</td>
+<td>Devolver Digital</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio parisien indépendant (anciens d'Ubisoft, mais sans lien capitalistique), édité par Devolver, lui-même détenu par ses dirigeants.</td>
+<td><a href="https://en.wikipedia.org/wiki/Absolver">Absolver, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Devolver_Digital">Devolver Digital, Wikipédia</a></td>
+</tr>
+<tr>
+<td>American Truck Simulator</td>
+<td>2016</td>
+<td>SCS Software</td>
+<td>CZ</td>
+<td>SCS Software</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par SCS Software, studio privé de Prague ; aucun rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/American_Truck_Simulator">American Truck Simulator, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/SCS_Software">SCS Software, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=270880&amp;l=french">API de la boutique Steam, American Truck Simulator</a></td>
+</tr>
+<tr>
+<td>Amnesia: The Dark Descent</td>
+<td>2010</td>
+<td>Frictional Games</td>
+<td>SE</td>
+<td>Frictional Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio suédois indépendant qui a édité lui-même le jeu, sans éditeur tiers.</td>
+<td><a href="https://en.wikipedia.org/wiki/Amnesia:_The_Dark_Descent">Amnesia: The Dark Descent, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Frictional_Games">Frictional Games, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=57300">Steam, page Amnesia (appdetails)</a></td>
+</tr>
+<tr>
+<td>Among Us</td>
+<td>2018</td>
+<td>Innersloth</td>
+<td>US</td>
+<td>Innersloth</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Auto-édité par Innersloth, studio américain sans investisseur ni rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Among_Us">Among Us, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Innersloth">Innersloth, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Antichamber</td>
+<td>2013</td>
+<td>Demruth (Alexander Bruce)</td>
+<td>AU</td>
+<td>Demruth (auto-édité)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu d'un développeur australien seul, auto-édité.</td>
+<td><a href="https://en.wikipedia.org/wiki/Antichamber">Antichamber, Wikipédia</a></td>
+</tr>
+<tr>
+<td>ARK: Survival Evolved</td>
+<td>2015</td>
+<td>Studio Wildcard</td>
+<td>US</td>
+<td>Studio Wildcard (Snail Games co-éditeur à partir de fin 2015)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>À sa sortie en accès anticipé le 2 juin 2015, la page Steam donne Studio Wildcard pour éditeur, sans Snail. Le rachat par SDE Inc. (détenue par l'épouse du fondateur de Snail) passe par une modification et une fusion déposées au registre de Floride les 4 et 7 décembre 2015, six mois après la sortie ; mmos.com le date aussi de décembre 2015, d'après des pièces de justice, et la licence exclusive de Snail Games USA date de novembre 2015. Seul doute&nbsp;: un document de justice non daté, cité par Mein-MMO, parle d'actions vendues à Snail ; rien ne le place avant la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/Ark:_Survival_Evolved">Ark: Survival Evolved, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Studio_Wildcard">Studio Wildcard, Wikipédia (en)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1886894/000110465922111604/tm2128835-16_s1a.htm">Snail, Inc., formulaire S-1/A de 2022 (SEC)</a>, <a href="https://en.wikipedia.org/wiki/Snail_Games">Snail (company), Wikipédia (en)</a>, <a href="https://web.archive.org/web/20150603005926/http://store.steampowered.com/app/346110/">Page Steam d'ARK archivée le 03/06/2015 (éditeur&nbsp;: Studio Wildcard)</a>, <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquirytype=EntityName&amp;directionType=Initial&amp;searchNameOrder=WILDCARDPROPERTIES%20L140001613110&amp;aggregateId=flal-l14000161311-f9858b8f-b26e-471a-9639-549cdfbfa869&amp;searchTerm=WILDCARD%20PROPERTIES&amp;listNameOrder=WILDCARDPROPERTIES%20L070000193650">Wildcard Properties, LLC (n° L14000161311), registre des sociétés de Floride (Sunbiz)</a>, <a href="https://mmos.com/news/snail-games-usa-acquired-studio-wildcard-developer-of-ark-in-december-2015">Snail Games USA acquired Studio Wildcard in December 2015, mmos.com (31/01/2017)</a>, <a href="https://kotaku.com/game-studios-enter-legal-battle-over-the-making-of-ark-1766689744">Game studios enter legal battle over the making of Ark, Kotaku (23/03/2016)</a>, <a href="https://mein-mmo.de/ark-survival-evolved-gaming-skandal-keiner-spricht/">ARK: Survival Evolved, Mein-MMO (20/04/2017)</a></td>
+</tr>
+<tr>
+<td>Arma 2: Operation Arrowhead</td>
+<td>2010</td>
+<td>Bohemia Interactive</td>
+<td>CZ</td>
+<td>Bohemia Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Édité par Bohemia Interactive lui-même sur Steam le 29 juin 2010, studio détenu par ses fondateurs (voir Arma 3). Meridian4 et 505 Games n'avaient que des licences de distribution en boîte. Trouvé par le balayage des 794 jeux.</td>
+<td><a href="http://web.archive.org/web/20100629121541/http://store.steampowered.com:80/app/33930">Page Steam d'Arma 2: Operation Arrowhead archivée le 29/06/2010 (éditeur&nbsp;: Bohemia Interactive)</a>, <a href="http://web.archive.org/web/20100725051832/http://www.meridian4.com/press/20100426/index.html">Meridian4, droits de distribution en boîte pour l'Amérique du Nord (26/04/2010)</a>, <a href="https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=298178&amp;typ=UPLNY">Bohemia Interactive a.s., extrait complet du registre du commerce tchèque</a></td>
+</tr>
+<tr>
+<td>Arma 3</td>
+<td>2013</td>
+<td>Bohemia Interactive</td>
+<td>CZ</td>
+<td>Bohemia Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Bohemia Interactive, détenu par ses fondateurs (Marek Španěl et Slavomír Pavlíček, à parts égales d'après Forbes.cz), a édité le jeu lui-même sur Steam dès l'alpha du 5 mars 2013 ; le rapport de 2013 sur les sociétés liées ne nomme que des sociétés de Bohemia. Tencent n'y entre qu'en février 2021, en minoritaire. Même studio que DayZ.</td>
+<td><a href="https://en.wikipedia.org/wiki/Arma_3">Arma 3, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=107410&amp;l=french">API de la boutique Steam, Arma 3</a>, <a href="https://www.detail.cz/firma/27218864-bohemia-interactive-as-stribrna-lhota-747-mnisek-pod-brdy/">BOHEMIA INTERACTIVE a.s., IČO 27218864, Detail.cz</a>, <a href="https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=298178&amp;typ=UPLNY">Bohemia Interactive a.s., extrait complet du registre du commerce tchèque</a>, <a href="https://or.justice.cz/ias/ui/vypis-sl-detail?dokument=22012802&amp;subjektId=298178&amp;spis=81160">Bohemia Interactive a.s., rapport sur les sociétés liées de 2013 (registre du commerce tchèque)</a>, <a href="https://forbes.cz/tankovy-prapor-jak-se-herni-vyvojari-z-bohemia-interactive-dostali-do-zebricku-nejbohatsich-cechu/">Tankový prapor&nbsp;: jak se herní vývojáři z Bohemia Interactive dostali do žebříčku, Forbes.cz (17/10/2020)</a>, <a href="http://web.archive.org/web/20130726114323/http://store.steampowered.com:80/app/107410">Page Steam d'Arma 3 archivée le 26/07/2013 (éditeur&nbsp;: Bohemia Interactive)</a>, <a href="https://www.bohemia.net/blog/bohemia-interactive-minority-investment-tencet">Bohemia Interactive, annonce de l'investissement minoritaire de Tencent (2021)</a></td>
+</tr>
+<tr>
+<td>AudioSurf</td>
+<td>2008</td>
+<td>Invisible Handlebar (Dylan Fitterer)</td>
+<td>US</td>
+<td>Invisible Handlebar</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu conçu presque seul par Dylan Fitterer et édité par son studio ; aucun rachat connu. Pays&nbsp;: catégorie « développé aux États-Unis » de Wikipédia.</td>
+<td><a href="https://en.wikipedia.org/wiki/Audiosurf">Audiosurf, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=12900&amp;l=french">API de la boutique Steam, AudioSurf</a></td>
+</tr>
+<tr>
+<td>Awesomenauts</td>
+<td>2012</td>
+<td>Ronimo Games</td>
+<td>NL</td>
+<td>Ronimo Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>La version PC d'août 2012 est éditée par Ronimo Games, studio néerlandais jamais racheté ; DTP n'éditait que les versions console.</td>
+<td><a href="https://en.wikipedia.org/wiki/Awesomenauts">Awesomenauts, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Ronimo_Games">Ronimo Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=204300&amp;l=french">API de la boutique Steam, Awesomenauts</a></td>
+</tr>
+<tr>
+<td>Baldur's Gate 3</td>
+<td>2020</td>
+<td>Larian Studios</td>
+<td>BE</td>
+<td>Larian Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Larian Studios a édité le jeu lui-même (accès anticipé le 6 octobre 2020). Swen Vincke contrôle Larian&nbsp;: Tencent détient 30 % de la holding en actions de préférence sans droit de vote, à une date non établie (avant l'accès anticipé d'après une lecture des comptes de 2019 sur un forum).</td>
+<td><a href="https://en.wikipedia.org/wiki/Baldur%27s_Gate_3">Baldur's Gate 3, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1086940&amp;l=french">API de la boutique Steam, Baldur's Gate 3</a>, <a href="https://www.gamereactor.eu/baldurs-gate-is-being-developed-by-a-team-of-400-people/">Gamereactor - Baldur's Gate is being developed by a team of 400 people</a>, <a href="https://www.pcgamer.com/every-game-company-that-tencent-has-invested-in/">Every game company that Tencent has invested in, PC Gamer (21/11/2024)</a>, <a href="https://www.pcgamer.com/games/baldurs-gate/after-losing-money-in-2022-larian-raked-in-a-whopping-usd260-million-profit-of-baldurs-bucks-in-2023/">Larian raked in a whopping $260 million profit in 2023, PC Gamer (novembre 2024)</a>, <a href="https://www.solocheck.ie/Irish-Company/Larian-Group-Holdings-Limited-634719">Larian Group Holdings Limited (CRO 634719), Solocheck</a>, <a href="http://web.archive.org/web/20201115041558/https://store.steampowered.com/app/1086940/">Page Steam de Baldur's Gate 3 archivée le 15/11/2020 (éditeur&nbsp;: Larian Studios)</a></td>
+</tr>
+<tr>
+<td>Banished</td>
+<td>2014</td>
+<td>Shining Rock Software</td>
+<td>US</td>
+<td>Shining Rock Software</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu d'un développeur seul, Luke Hodorowicz, édité par son entreprise. Pays&nbsp;: catégorie « développé aux États-Unis » de Wikipédia.</td>
+<td>[Banished (video game), Wikipédia (en)](https://en.wikipedia.org/wiki/Banished_(video_game%29), <a href="https://store.steampowered.com/api/appdetails?appids=242920&amp;l=french">API de la boutique Steam, Banished</a></td>
+</tr>
+<tr>
+<td>BeamNG.drive</td>
+<td>2015</td>
+<td>BeamNG GmbH</td>
+<td>DE</td>
+<td>BeamNG GmbH</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio de Brême qui édite le jeu lui-même ; aucun rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/BeamNG.drive">BeamNG.drive, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=284160&amp;l=french">API de la boutique Steam, BeamNG.drive</a></td>
+</tr>
+<tr>
+<td>Braid</td>
+<td>2009</td>
+<td>Number None (Jonathan Blow)</td>
+<td>US</td>
+<td>Number None (version PC) ; sur Xbox 360 en 2008&nbsp;: Microsoft Game Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio d'un seul créateur, Jonathan Blow ; la version Steam de 2009 est éditée par Number None lui-même.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=26800&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Braid</a>, [Braid, Wikipédia (en)](https://en.wikipedia.org/wiki/Braid_(video_game%29), <a href="https://en.wikipedia.org/wiki/Number_None">Jonathan Blow, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Brawlhalla</td>
+<td>2014</td>
+<td>Blue Mammoth Games</td>
+<td>US</td>
+<td>Blue Mammoth Games (lui-même) ; Ubisoft seulement à partir de 2018</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Le jeu est sorti sur Steam en alpha en mai 2014 et en 1.0 le 17 octobre 2017, développé et édité par Blue Mammoth Games (Atlanta, 50 % Xaviant), et Ubisoft ne l'a racheté que le 1er mars 2018.</td>
+<td><a href="https://en.wikipedia.org/wiki/Blue_Mammoth_Games">Blue Mammoth Games, Wikipédia</a>, <a href="https://news.ubisoft.com/en-us/article/4xuBkncNEEFHXpWzpDPK19/blue-mammoth-games-joins-ubisoft">Blue Mammoth Games joins Ubisoft, Ubisoft News</a>, <a href="https://en.wikipedia.org/wiki/Brawlhalla">Brawlhalla, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=291550&amp;l=french">API boutique Steam, Brawlhalla (appdetails)</a>, <a href="https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=291550&amp;count=3&amp;maxlength=200&amp;enddate=1400000000">Annonces Steam de Brawlhalla (flux ISteamNews), notes de patch les plus anciennes</a></td>
+</tr>
+<tr>
+<td>Brotato</td>
+<td>2022</td>
+<td>Blobfish (Blobfish Games, Thomas Gervraud)</td>
+<td>FR</td>
+<td>Blobfish</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio d'un seul développeur basé à Lyon à l'époque, auto-éditeur du jeu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Brotato">Brotato, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1942280&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Brotato</a></td>
+</tr>
+<tr>
+<td>Castle Crashers</td>
+<td>2012</td>
+<td>The Behemoth</td>
+<td>US</td>
+<td>The Behemoth</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio privé de San Diego ; Microsoft n'a publié que la version Xbox 360 de 2008, la version Steam étant celle du studio.</td>
+<td><a href="https://en.wikipedia.org/wiki/Castle_Crashers">Castle Crashers, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/The_Behemoth">The Behemoth, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Cave Story+</td>
+<td>2011</td>
+<td>Nicalis (jeu original de Studio Pixel)</td>
+<td>US</td>
+<td>Nicalis</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Version de Nicalis, développeur-éditeur indépendant américain, du jeu de Daisuke Amaya (Studio Pixel).</td>
+<td><a href="https://en.wikipedia.org/wiki/Cave_Story">Cave Story, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Nicalis">Nicalis, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=200900&amp;l=french">API de la boutique Steam, Cave Story+</a></td>
+</tr>
+<tr>
+<td>Celeste</td>
+<td>2018</td>
+<td>Maddy Makes Games, Extremely OK Games</td>
+<td>CA</td>
+<td>Maddy Makes Games Inc.</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par l'« indie studio » Maddy Makes Games (Extremely OK Games), basé à Vancouver.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=504230&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Celeste</a>, [Celeste, Wikipédia (en)](https://en.wikipedia.org/wiki/Celeste_(video_game%29), <a href="https://en.wikipedia.org/wiki/Extremely_OK_Games">Extremely OK Games, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Chivalry: Medieval Warfare</td>
+<td>2012</td>
+<td>Torn Banner Studios</td>
+<td>CA</td>
+<td>Torn Banner Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio privé de Toronto, auto-édité sur Steam ; Activision n'a édité que les versions console, après la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/Torn_Banner_Studios">Torn Banner Studios, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Chivalry:_Medieval_Warfare">Chivalry: Medieval Warfare, Wikipédia</a>, <a href="https://store.steampowered.com/app/219640/Chivalry_Medieval_Warfare/">Steam, page Chivalry</a></td>
+</tr>
+<tr>
+<td>Cities: Skylines</td>
+<td>2015</td>
+<td>Colossal Order</td>
+<td>FI</td>
+<td>Paradox Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Colossal Order, studio finlandais indépendant, lié à Paradox Interactive, éditeur suédois qui n'appartient à aucun groupe, par un simple contrat d'édition.</td>
+<td><a href="https://en.wikipedia.org/wiki/Cities:_Skylines">Cities: Skylines, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Colossal_Order">Colossal Order, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Paradox_Interactive">Paradox Interactive, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=255710&amp;l=french">API de la boutique Steam, Cities: Skylines</a></td>
+</tr>
+<tr>
+<td>Clair Obscur: Expedition 33</td>
+<td>2025</td>
+<td>Sandfall Interactive</td>
+<td>FR</td>
+<td>Kepler Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Sandfall n'a pas de maison mère et Kepler appartient à des studios indépendants, NetEase n'y étant que minoritaire.</td>
+<td><a href="https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33">Clair Obscur: Expedition 33, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Kepler_Interactive">Kepler Interactive, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/The_Game_Awards_2025">The Game Awards 2025, Wikipédia (en)</a>, <a href="https://www.gamesradar.com/games/rpg/clair-obscur-expedition-33-is-an-indie-game-at-heart-even-if-its-devs-know-it-got-a-lot-of-support-from-its-publisher">GamesRadar&nbsp;: Clair Obscur est un jeu indé 'at heart' (résultat de recherche)</a></td>
+</tr>
+<tr>
+<td>Clicker Heroes</td>
+<td>2015</td>
+<td>Playsaurus</td>
+<td></td>
+<td>Playsaurus</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Playsaurus, studio fondé en 2011 par ses développeurs ; aucun investisseur ni groupe trouvé. Le pays du studio n'est pas établi. Trouvé par le balayage des 794 jeux.</td>
+<td><a href="https://web.archive.org/web/20150517074213/http://store.steampowered.com/app/363970">Page Steam de Clicker Heroes archivée le 17/05/2015 (éditeur&nbsp;: Playsaurus)</a>, <a href="https://playsaurus.com/about">Playsaurus, page de l'équipe</a>, <a href="https://www.coolmathgames.com/blog/discover-the-dev-playsaurus">Discover the dev: Playsaurus, Coolmath Games (21/06/2023)</a></td>
+</tr>
+<tr>
+<td>Cyberpunk 2077</td>
+<td>2020</td>
+<td>CD Projekt Red</td>
+<td>PL</td>
+<td>CD Projekt</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Même cas que The Witcher 3&nbsp;: CD Projekt Red, division de CD PROJEKT S.A. (cotée, sans actionnaire majoritaire, 66,5 % de flottant en 2020), qui a édité le jeu lui-même sur Steam le 10 décembre 2020. La société possédait aussi GOG, sa filiale.</td>
+<td><a href="https://en.wikipedia.org/wiki/Cyberpunk_2077">Cyberpunk 2077, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1091500&amp;l=french">API de la boutique Steam, Cyberpunk 2077</a>, <a href="https://en.wikipedia.org/wiki/CD_Projekt">CD Projekt, Wikipédia (en)</a>, <a href="https://biznes.pap.pl/download/attachment/39074306/DOC.20210422.39074306.Managment_Board_Report_CD_PROJEKT_EN_2020.pdf">CD PROJEKT, rapport du directoire sur 2020</a>, <a href="https://www.cdprojekt.com/en/wp-content/uploads-en/2020/06/current-report-no-112020-shareholders-controlling-at-least-5-of-the-vote-at-the-general-meeting-of-shareholders.pdf">CD PROJEKT, rapport courant 11/2020 (actionnaires à l'assemblée du 28/07/2020)</a>, <a href="http://web.archive.org/web/20201225011844/https://store.steampowered.com/app/1091500/">Page Steam de Cyberpunk 2077 archivée le 25/12/2020 (éditeur&nbsp;: CD PROJEKT RED)</a></td>
+</tr>
+<tr>
+<td>Darkest Dungeon</td>
+<td>2015</td>
+<td>Red Hook Studios</td>
+<td>CA</td>
+<td>Red Hook Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Red Hook Studios, studio canadien fondé par deux développeurs sur leurs économies.</td>
+<td><a href="https://en.wikipedia.org/wiki/Darkest_Dungeon">Darkest Dungeon, Wikipédia</a></td>
+</tr>
+<tr>
+<td>DayZ</td>
+<td>2013</td>
+<td>Bohemia Interactive</td>
+<td>CZ</td>
+<td>Bohemia Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Bohemia Interactive, studio privé tchèque sans groupe au-dessus. Le studio dépasse les cent personnes, mais le jeu a gagné le prix du meilleur jeu indé aux Golden Joystick Awards 2014.</td>
+<td>[DayZ (video game), Wikipédia (en)](https://en.wikipedia.org/wiki/DayZ_(video_game%29), <a href="https://en.wikipedia.org/wiki/Bohemia_Interactive">Bohemia Interactive, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Golden_Joystick_Awards">Golden Joystick Awards, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=221100&amp;l=french">API de la boutique Steam, DayZ</a></td>
+</tr>
+<tr>
+<td>Dead by Daylight</td>
+<td>2016</td>
+<td>Behaviour Interactive</td>
+<td>CA</td>
+<td>Starbreeze Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Behaviour Interactive était indépendant à la sortie, et Starbreeze, l'éditeur de 2016, un éditeur indépendant. Behaviour comptait 300 à 350 personnes au lancement&nbsp;: la taille ne compte pas dans la règle.</td>
+<td><a href="https://en.wikipedia.org/wiki/Dead_by_Daylight">Dead by Daylight, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Behaviour_Interactive">Behaviour Interactive, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=381210&amp;l=french">API de la boutique Steam, Dead by Daylight</a></td>
+</tr>
+<tr>
+<td>Dead Cells</td>
+<td>2017</td>
+<td>Motion Twin</td>
+<td>FR</td>
+<td>Motion Twin</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio bordelais en coopérative ouvrière, qui se dit « fully independent », auto-éditeur du jeu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Dead_Cells">Dead Cells, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Motion_Twin">Motion Twin, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=588650&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Dead Cells</a></td>
+</tr>
+<tr>
+<td>Dear Esther</td>
+<td>2012</td>
+<td>The Chinese Room</td>
+<td>GB</td>
+<td>The Chinese Room</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par The Chinese Room, studio britannique indépendant ; Sumo Group ne le rachète qu'en août 2018.</td>
+<td><a href="https://en.wikipedia.org/wiki/Dear_Esther">Dear Esther, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/The_Chinese_Room">The Chinese Room, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=203810&amp;l=french">API de la boutique Steam, Dear Esther</a></td>
+</tr>
+<tr>
+<td>Deep Rock Galactic</td>
+<td>2018</td>
+<td>Ghost Ship Games</td>
+<td>DK</td>
+<td>Coffee Stain Publishing (Coffee Stain Studios)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>À l'accès anticipé du 28 février 2018, Ghost Ship Games et Coffee Stain Publishing étaient indépendants. Embracer rachète Coffee Stain le 14 novembre 2018, puis Ghost Ship en août 2021&nbsp;: après la sortie, donc hors règle.</td>
+<td><a href="https://en.wikipedia.org/wiki/Deep_Rock_Galactic">Deep Rock Galactic, Wikipédia</a>, <a href="https://embracer.com/releases/thq-nordic-acquires-coffee-stain/">THQ Nordic acquires Coffee Stain, Embracer</a>, <a href="https://en.wikipedia.org/wiki/Coffee_Stain_Studios">Coffee Stain Studios, Wikipédia</a>, <a href="https://www.gematsu.com/2021/08/embracer-group-acquires-3d-realms-crazylabs-digixart-easy-trigger-force-field-ghost-ship-games-grimfrost-and-slipgate-ironworks">Embracer acquires 3D Realms, Ghost Ship Games and more, Gematsu</a>, <a href="https://ghostship.dk/">Ghost Ship Games, site officiel</a>, <a href="https://store.steampowered.com/app/548430/Deep_Rock_Galactic/">Deep Rock Galactic, page boutique Steam</a></td>
+</tr>
+<tr>
+<td>Destiny 2</td>
+<td>2019</td>
+<td>Bungie</td>
+<td>US</td>
+<td>Bungie</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Sa première sortie sur Steam, le 1er octobre 2019, est éditée par Bungie lui-même, indépendant depuis la fin de son contrat avec Activision (31 décembre 2018) ; NetEase n'y a qu'une part minoritaire (2018). Nuance&nbsp;: le jeu était sorti sur PC en octobre 2017, édité par Activision sur Battle.net.</td>
+<td><a href="https://en.wikipedia.org/wiki/Destiny_2">Destiny 2, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1085660&amp;l=french">API de la boutique Steam, Destiny 2</a>, <a href="https://littlesis.org/org/356841-Bungie">LittleSis - Bungie</a>, <a href="https://web.archive.org/web/20191005011024/https://store.steampowered.com/app/1085660">Page Steam de Destiny 2 archivée le 05/10/2019 (éditeur&nbsp;: Bungie)</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000104746919000788/a2237840z10-k.htm">Activision Blizzard, rapport annuel 10-K de 2018 (fin de l'accord avec Bungie)</a>, <a href="https://gematsu.com/2019/01/bungie-acquires-destiny-publishing-rights-from-activision">Bungie acquires Destiny publishing rights from Activision, Gematsu (10/01/2019)</a>, <a href="https://gamedeveloper.com/business/bungie-nets-100m-from-china-s-netease-aims-to-create-new-worlds-">Bungie nets $100M from China's NetEase, Game Developer (01/06/2018)</a></td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>2025</td>
+<td>AdHoc Studio</td>
+<td>US</td>
+<td>AdHoc Studio</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio privé de Los Angeles fondé par d'anciens de Telltale, auto-édité ; Critical Role n'est qu'un partenaire.</td>
+<td><a href="https://store.steampowered.com/app/2592160/Dispatch/">Dispatch, page Steam</a>, <a href="https://en.wikipedia.org/wiki/AdHoc_Studio">AdHoc Studio, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Don't Starve</td>
+<td>2013</td>
+<td>Klei Entertainment</td>
+<td>CA</td>
+<td>Klei Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio de Vancouver indépendant et auto-éditeur en 2013 ; Tencent n'a pris le contrôle qu'en janvier 2021.</td>
+<td><a href="https://en.wikipedia.org/wiki/Klei_Entertainment">Klei Entertainment, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Don%27t_Starve">Don't Starve, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Don't Starve Together</td>
+<td>2014</td>
+<td>Klei Entertainment</td>
+<td>CA</td>
+<td>Klei Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Klei, studio de Vancouver indépendant depuis 2005 jusqu'en janvier 2021.</td>
+<td><a href="https://en.wikipedia.org/wiki/Don%27t_Starve_Together">Don't Starve Together, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Klei_Entertainment">Klei Entertainment, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Dungeon Defenders</td>
+<td>2011</td>
+<td>Trendy Entertainment (devenu Chromatic Games)</td>
+<td>US</td>
+<td>Reverb Publishing (PC et PlayStation) ; D3Publisher (Xbox Live Arcade)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Trendy (Gainesville, Floride) était privé et indépendant en octobre 2011, la prise de contrôle par Insight datant de juillet 2012.</td>
+<td><a href="https://en.wikipedia.org/wiki/Trendy_Entertainment">Trendy Entertainment, Wikipédia</a>, <a href="https://thenextweb.com/news/trendy-entertainment-maker-of-the-cross-platform-dungeon-defenders-game-raises-18-2-million">The Next Web, Trendy lève 18,2 millions de dollars</a>, <a href="https://store.steampowered.com/app/65800/Dungeon_Defenders/">Steam, page Dungeon Defenders</a></td>
+</tr>
+<tr>
+<td>E.Y.E: Divine Cybermancy</td>
+<td>2011</td>
+<td>Streum On Studio</td>
+<td>FR</td>
+<td>Streum On Studio</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Petit studio parisien qui a édité le jeu lui-même ; aucun rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Streum_On_Studio">Streum On Studio, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/E.Y.E:_Divine_Cybermancy">E.Y.E: Divine Cybermancy, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=91700&amp;l=french">API de la boutique Steam, E.Y.E: Divine Cybermancy</a></td>
+</tr>
+<tr>
+<td>Enshrouded</td>
+<td>2024</td>
+<td>Keen Games</td>
+<td>DE</td>
+<td>Keen Games (Keen Games GmbH)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Auto-publié par Keen Games, studio indépendant ; Tencent et Hiro Capital sont investisseurs (2021) mais aucune source ne parle de contrôle ni de majorité.</td>
+<td><a href="https://en.wikipedia.org/wiki/Enshrouded">Enshrouded, Wikipédia (en)</a>, <a href="https://www.keengames.com/about">Keen Games, page À propos</a>, <a href="https://www.hessenschau.de/kultur/frankfurter-studio-keen-games-ausgezeichnet-enshrouded-ist-das-beste-computerspiel-des-jahres-v2,keen-games-portraet-100.html">hessenschau, Keen Games et Enshrouded</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1203620&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Enshrouded</a></td>
+</tr>
+<tr>
+<td>Enter the Gungeon</td>
+<td>2016</td>
+<td>Dodge Roll</td>
+<td>US</td>
+<td>Devolver Digital</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio américain indépendant, édité par Devolver, détenu par ses fondateurs et dirigeants et sans groupe majoritaire.</td>
+<td><a href="https://en.wikipedia.org/wiki/Enter_the_Gungeon">Enter the Gungeon, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Devolver_Digital">Devolver Digital, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Euro Truck Simulator 2</td>
+<td>2013</td>
+<td>SCS Software</td>
+<td>CZ</td>
+<td>SCS Software</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par SCS Software, société privée tchèque sans actionnaire majoritaire connu. Sorti le 19 octobre 2012, le jeu arrive sur Steam le 16 janvier 2013, après un passage par Greenlight.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=227300&amp;cc=fr&amp;l=french&amp;filters=release_date,developers,publishers">API de la boutique Steam, appid 227300</a>, <a href="https://en.wikipedia.org/wiki/SCS_Software">SCS Software, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Euro_Truck_Simulator_2">Euro Truck Simulator 2, Wikipédia (en)</a>, <a href="https://blog.scssoft.com/2013/01/at-last.html">SCS Software, blog&nbsp;: At Last!</a>, <a href="https://www.scssoft.com/press/sheet.php?p=euro_truck_simulator_2">SCS Software, dossier de presse d'Euro Truck Simulator 2</a></td>
+</tr>
+<tr>
+<td>Factorio</td>
+<td>2016</td>
+<td>Wube Software</td>
+<td>CZ</td>
+<td>Wube Software</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Wube Software, studio tchèque de Prague sans groupe propriétaire.</td>
+<td><a href="https://en.wikipedia.org/wiki/Factorio">Factorio, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Fall Guys</td>
+<td>2020</td>
+<td>Mediatonic</td>
+<td>GB</td>
+<td>Devolver Digital</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>À la sortie le 4 août 2020, Mediatonic (Londres) n'appartenait à aucun groupe et Devolver Digital, éditeur indépendant, éditait le jeu ; Epic n'a racheté Mediatonic que le 2 mars 2021.</td>
+<td><a href="https://en.wikipedia.org/wiki/Mediatonic">Mediatonic, Wikipédia</a>, <a href="https://gematsu.com/2021/03/epic-games-acquires-tonic-games-group-fall-guys-ultimate-knockout-developer-mediatonic">Epic Games acquires Tonic Games Group, Gematsu</a>, <a href="https://www.gematsu.com/2020/07/fall-guys-ultimate-knockout-launches-august-4">Fall Guys launches August 4, Gematsu</a>, <a href="https://en.wikipedia.org/wiki/Devolver_Digital">Devolver Digital, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Fall_Guys">Fall Guys, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1097150&amp;l=french">API boutique Steam, Fall Guys (appdetails)</a></td>
+</tr>
+<tr>
+<td>Fez</td>
+<td>2013</td>
+<td>Polytron Corporation</td>
+<td>CA</td>
+<td>Trapdoor (version Steam 2013) ; sur Xbox 360 en 2012&nbsp;: Polytron, Trapdoor et Microsoft Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Polytron est un studio indépendant ; l'éditeur de la version Steam 2013 est Trapdoor, petit éditeur québécois, sans lien avec un grand groupe dans les sources lues.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=224760&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Fez</a>, [Fez, Wikipédia (en)](https://en.wikipedia.org/wiki/Fez_(video_game%29), <a href="https://en.wikipedia.org/wiki/Development_of_Fez">Development of Fez, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Five Nights at Freddy's</td>
+<td>2014</td>
+<td>Scott Cawthon</td>
+<td>US</td>
+<td>Scott Cawthon</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu fait et édité par Scott Cawthon seul, au Texas.</td>
+<td>[Five Nights at Freddy's, Wikipédia](https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(video_game%29), <a href="https://en.wikipedia.org/wiki/Scott_Cawthon">Scott Cawthon, Wikipédia</a></td>
+</tr>
+<tr>
+<td>FTL: Faster Than Light</td>
+<td>2012</td>
+<td>Subset Games</td>
+<td></td>
+<td>Subset Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Deux personnes, projet autofinancé et auto-édité.</td>
+<td><a href="https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light">FTL: Faster Than Light, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Subset_Games">Subset Games, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Furi</td>
+<td>2016</td>
+<td>The Game Bakers</td>
+<td>FR</td>
+<td>The Game Bakers</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par The Game Bakers, studio indépendant montpelliérain.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=423230&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Furi</a>, <a href="https://en.wikipedia.org/wiki/Furi">Furi, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/The_Game_Bakers">The Game Bakers, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Geometry Dash</td>
+<td>2014</td>
+<td>RobTop Games (Robert Topala)</td>
+<td>SE</td>
+<td>RobTop Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par RobTop Games, société de Robert Topala (développeur suédois), sans investisseur ni groupe cité.</td>
+<td><a href="https://en.wikipedia.org/wiki/Geometry_Dash">Geometry Dash, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/RobTop_Games">RobTop Games, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=322170&amp;l=english">API boutique Steam, Geometry Dash (appdetails)</a></td>
+</tr>
+<tr>
+<td>Goat Simulator</td>
+<td>2014</td>
+<td>Coffee Stain Studios</td>
+<td>SE</td>
+<td>Coffee Stain Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio suédois fondé par des étudiants, qui s'éditait lui-même ; le rachat par THQ Nordic date de fin 2018.</td>
+<td><a href="https://en.wikipedia.org/wiki/Goat_Simulator">Goat Simulator, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Coffee_Stain_Studios">Coffee Stain Studios, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Gone Home</td>
+<td>2013</td>
+<td>The Fullbright Company</td>
+<td>US</td>
+<td>The Fullbright Company</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio privé de Portland fondé par ses créateurs, qui a refusé les fonds extérieurs ; édition par lui-même à la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/Gone_Home">Gone Home, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/The_Fullbright_Company">The Fullbright Company, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Grim Dawn</td>
+<td>2013</td>
+<td>Crate Entertainment</td>
+<td>US</td>
+<td>Crate Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Petit studio fondé en 2008 par d'anciens d'Iron Lore, développé, édité et financé par Kickstarter et précommandes.</td>
+<td><a href="https://en.wikipedia.org/wiki/Grim_Dawn">Grim Dawn, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Crate_Entertainment">Crate Entertainment, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Guns of Icarus Online</td>
+<td>2012</td>
+<td>Muse Games</td>
+<td>US</td>
+<td>Muse Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio indépendant de New York, financé par Kickstarter, qui a édité le jeu lui-même.</td>
+<td><a href="https://en.wikipedia.org/wiki/Guns_of_Icarus_Online">Guns of Icarus Online, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Muse_Games">Muse Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=209080&amp;l=french">API de la boutique Steam, Guns of Icarus Online</a></td>
+</tr>
+<tr>
+<td>Hades</td>
+<td>2019</td>
+<td>Supergiant Games</td>
+<td>US</td>
+<td>Supergiant Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Supergiant Games, studio indépendant privé de San Francisco ; l'accès anticipé sur Steam date du 10 décembre 2019.</td>
+<td><a href="https://en.wikipedia.org/wiki/Supergiant_Games">Supergiant Games, Wikipédia</a>, [Hades, Wikipédia](https://en.wikipedia.org/wiki/Hades_(video_game%29), <a href="https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1145360&amp;count=9&amp;maxlength=150&amp;enddate=1576200000">Annonces Steam de Hades (flux ISteamNews), décembre 2019</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1145360&amp;l=french">API boutique Steam, Hades (appdetails)</a></td>
+</tr>
+<tr>
+<td>Hades II</td>
+<td>2024</td>
+<td>Supergiant Games</td>
+<td>US</td>
+<td>Supergiant Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par Supergiant Games, studio indépendant américain.</td>
+<td><a href="https://store.steampowered.com/app/1145350/Hades_II/">Hades II, page Steam</a>, <a href="https://en.wikipedia.org/wiki/Hades_II">Hades II, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Heroes &amp; Generals</td>
+<td>2014</td>
+<td>Reto-Moto</td>
+<td>DK</td>
+<td>Reto-Moto</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Reto-Moto, studio danois indépendant ; Nordisk Film n'y prend une part minoritaire qu'en décembre 2017.</td>
+<td><a href="https://en.wikipedia.org/wiki/Heroes_%26_Generals">Heroes &amp; Generals, Wikipédia (en)</a>, <a href="https://www.gamedeveloper.com/business/nordisk-film-grabs-minority-stake-in-i-heroes-generals-i-dev-for-5m">Nordisk Film grabs minority stake in Heroes &amp; Generals dev for $5M, Game Developer</a>, <a href="https://en.wikipedia.org/wiki/Reto-Moto">Reto-Moto, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=227940&amp;l=french">API de la boutique Steam, Heroes &amp; Generals</a></td>
+</tr>
+<tr>
+<td>Hollow Knight</td>
+<td>2017</td>
+<td>Team Cherry</td>
+<td>AU</td>
+<td>Team Cherry</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Team Cherry, petite équipe indépendante d'Adélaïde (Australie), en partie financé par Kickstarter.</td>
+<td><a href="https://en.wikipedia.org/wiki/Hollow_Knight">Hollow Knight, Wikipédia</a>, <a href="https://teamcherry.com.au/">Team Cherry, site officiel</a>, <a href="https://store.steampowered.com/api/appdetails?appids=367520&amp;l=french">API boutique Steam, Hollow Knight (appdetails)</a></td>
+</tr>
+<tr>
+<td>Hollow Knight: Silksong</td>
+<td>2025</td>
+<td>Team Cherry</td>
+<td>AU</td>
+<td>Team Cherry</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Team Cherry (Adélaïde, Australie), studio indépendant, sans éditeur ni groupe.</td>
+<td><a href="https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong">Hollow Knight: Silksong, Wikipédia</a>, <a href="https://teamcherry.com.au/">Team Cherry, site officiel</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1030300&amp;l=french">API boutique Steam, Silksong (appdetails)</a></td>
+</tr>
+<tr>
+<td>Hotline Miami</td>
+<td>2012</td>
+<td>Dennaton Games</td>
+<td>SE</td>
+<td>Devolver Digital</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Duo suédois indépendant édité par Devolver, société américaine d'Austin sans investisseur extérieur avant 2013.</td>
+<td><a href="https://en.wikipedia.org/wiki/Hotline_Miami">Hotline Miami, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Devolver_Digital">Devolver Digital, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Inside</td>
+<td>2016</td>
+<td>Playdead</td>
+<td>DK</td>
+<td>Playdead</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Playdead, studio danois racheté à ses investisseurs après Limbo et détenu par son fondateur en 2016.</td>
+<td>[Inside, Wikipédia](https://en.wikipedia.org/wiki/Inside_(video_game%29), <a href="https://en.wikipedia.org/wiki/Playdead">Playdead, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Kerbal Space Program</td>
+<td>2013</td>
+<td>Squad</td>
+<td>MX</td>
+<td>Squad</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio mexicain qui s'éditait lui-même à l'arrivée sur Steam ; le rachat par Take-Two date de 2017.</td>
+<td><a href="https://en.wikipedia.org/wiki/Kerbal_Space_Program">Kerbal Space Program, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Killing Floor</td>
+<td>2009</td>
+<td>Tripwire Interactive</td>
+<td>US</td>
+<td>Tripwire Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Tripwire Interactive, petit studio américain (une dizaine de développeurs sur le jeu) ; Embracer ne l'achète qu'en 2022.</td>
+<td>[Killing Floor (video game), Wikipédia (en)](https://en.wikipedia.org/wiki/Killing_Floor_(video_game%29), <a href="https://en.wikipedia.org/wiki/Tripwire_Interactive">Tripwire Interactive, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1250&amp;l=french">API de la boutique Steam, Killing Floor</a></td>
+</tr>
+<tr>
+<td>Legend of Grimrock</td>
+<td>2012</td>
+<td>Almost Human Games</td>
+<td>FI</td>
+<td>Almost Human Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio finlandais fondé par quatre anciens de Remedy et de Futuremark, qui a édité le jeu lui-même ; aucun rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Legend_of_Grimrock">Legend of Grimrock, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=207170&amp;l=french">API de la boutique Steam, Legend of Grimrock</a></td>
+</tr>
+<tr>
+<td>Lethal Company</td>
+<td>2023</td>
+<td>Zeekerss</td>
+<td></td>
+<td>Zeekerss</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par un développeur solo, sans éditeur ni investisseur.</td>
+<td><a href="https://en.wikipedia.org/wiki/Lethal_Company">Lethal Company, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Limbo</td>
+<td>2011</td>
+<td>Playdead</td>
+<td>DK</td>
+<td>Playdead</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio danois indépendant ; Microsoft n'a publié que la version Xbox 360 de 2010, la version Steam étant éditée par Playdead.</td>
+<td>[Limbo, Wikipédia](https://en.wikipedia.org/wiki/Limbo_(video_game%29), <a href="https://en.wikipedia.org/wiki/Playdead">Playdead, Wikipédia</a>, <a href="https://store.steampowered.com/app/48000/LIMBO/">Steam, page LIMBO</a></td>
+</tr>
+<tr>
+<td>Machinarium</td>
+<td>2009</td>
+<td>Amanita Design</td>
+<td>CZ</td>
+<td>Amanita Design</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio tchèque indépendant, sans société mère, qui a lui-même sorti le jeu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Machinarium">Machinarium, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Amanita_Design">Amanita Design, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Magicka</td>
+<td>2011</td>
+<td>Arrowhead Game Studios</td>
+<td>SE</td>
+<td>Paradox Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Arrowhead (Suède, issu d'étudiants) est privé et Paradox, l'éditeur, n'était détenu par aucun groupe.</td>
+<td><a href="https://en.wikipedia.org/wiki/Magicka">Magicka, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Arrowhead_Game_Studios">Arrowhead Game Studios, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Paradox_Interactive">Paradox Interactive, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Manor Lords</td>
+<td>2024</td>
+<td>Slavic Magic</td>
+<td>PL</td>
+<td>Hooded Horse</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio d'un seul développeur (Greg Styczeń), édité par Hooded Horse, éditeur indépendant de Dallas détenu surtout par ses fondateurs.</td>
+<td><a href="https://en.wikipedia.org/wiki/Manor_Lords">Manor Lords, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Hooded_Horse">Hooded Horse, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Megabonk</td>
+<td>2025</td>
+<td>vedinad</td>
+<td></td>
+<td>vedinad</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développeur solo qui s'auto-édite sous le nom vedinad, sans éditeur ni groupe.</td>
+<td><a href="https://store.steampowered.com/app/3405340/Megabonk/">Megabonk, page Steam</a>, <a href="https://en.wikipedia.org/wiki/Megabonk">Megabonk, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Mount &amp; Blade II: Bannerlord</td>
+<td>2020</td>
+<td>TaleWorlds Entertainment</td>
+<td>TR</td>
+<td>TaleWorlds Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité sur Steam par TaleWorlds, société privée turque d'Ankara, sans groupe ; Prime Matter n'apparaît qu'avec la version console de 2022.</td>
+<td><a href="https://en.wikipedia.org/wiki/TaleWorlds_Entertainment">TaleWorlds Entertainment, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Mount_%26_Blade_II:_Bannerlord">Mount &amp; Blade II: Bannerlord, Wikipédia</a>, <a href="https://www.worthplaying.com/article/2020/3/30/news/118761-mount-blade-ii-bannerlord-all-available-as-early-access/">Bannerlord disponible en accès anticipé, WorthPlaying</a>, <a href="https://store.steampowered.com/api/appdetails?appids=261550&amp;l=english">API boutique Steam, Bannerlord (appdetails)</a></td>
+</tr>
+<tr>
+<td>Mount &amp; Blade: Warband</td>
+<td>2010</td>
+<td>TaleWorlds Entertainment</td>
+<td>TR</td>
+<td>Paradox Interactive</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>TaleWorlds (Ankara) est un studio privé indépendant et Paradox (Stockholm), non coté avant 2016, n'était détenu par aucun groupe.</td>
+<td><a href="https://en.wikipedia.org/wiki/Mount_%26_Blade:_Warband">Mount &amp; Blade: Warband, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/TaleWorlds_Entertainment">TaleWorlds Entertainment, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Paradox_Interactive">Paradox Interactive, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=48700">Steam, page Warband (appdetails)</a></td>
+</tr>
+<tr>
+<td>Natural Selection 2</td>
+<td>2012</td>
+<td>Unknown Worlds Entertainment</td>
+<td>US</td>
+<td>Unknown Worlds Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>À la sortie du 30 octobre 2012, Perfect World ne détenait que 40 % d'Unknown Worlds, une part minoritaire. Il en prend le contrôle en février 2013, après la sortie&nbsp;: hors règle.</td>
+<td><a href="https://en.wikipedia.org/wiki/Unknown_Worlds_Entertainment">Unknown Worlds Entertainment, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Natural_Selection_2">Natural Selection 2, Wikipédia</a>, <a href="https://store.steampowered.com/app/4920/Natural_Selection_2/">Steam, page Natural Selection 2</a></td>
+</tr>
+<tr>
+<td>No Man's Sky</td>
+<td>2016</td>
+<td>Hello Games</td>
+<td>GB</td>
+<td>Hello Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité sur Steam par Hello Games, studio privé de Guildford ; Sony n'a aidé que la version PlayStation 4.</td>
+<td><a href="https://en.wikipedia.org/wiki/No_Man%27s_Sky">No Man's Sky, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Hello_Games">Hello Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=275850&amp;l=french">API de la boutique Steam, No Man's Sky</a></td>
+</tr>
+<tr>
+<td>No More Room in Hell</td>
+<td>2013</td>
+<td>No More Room in Hell Team</td>
+<td></td>
+<td>Lever Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Édité par Lever Games, sans propriétaire connu avant 2024, quand Torn Banner l'a racheté. Pays de l'équipe non établi en 2013.</td>
+<td><a href="https://en.wikipedia.org/wiki/No_More_Room_in_Hell">No More Room in Hell, Wikipédia (en)</a>, <a href="https://web.archive.org/web/20131103104147/http://store.steampowered.com/app/224260/">Copie archive.org de la page Steam 224260 du 20131103104147</a>, <a href="https://tornbanner.com/">Torn Banner Studios (accueil)</a>, <a href="https://www.dlh.net/en/news/79461/torn-banner-studios-unveils-no-more-room-in-hell-2-at-summer-game-fest.html">Torn Banner Studios unveils NMRiH 2, DLH.net</a>, <a href="https://store.steampowered.com/api/appdetails?appids=224260&amp;l=french">API de la boutique Steam, No More Room in Hell</a></td>
+</tr>
+<tr>
+<td>Northgard</td>
+<td>2017</td>
+<td>Shiro Games</td>
+<td>FR</td>
+<td>Shiro Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par Shiro Games, studio indépendant de Bordeaux ; l'investissement de Cathay Capital date de 2022, bien après la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/Northgard">Northgard, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Shiro_Games">Shiro Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=466560&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Northgard</a>, <a href="https://shirogames.com/?p=1554">Site de Shiro Games</a></td>
+</tr>
+<tr>
+<td>Orcs Must Die! 2</td>
+<td>2012</td>
+<td>Robot Entertainment</td>
+<td>US</td>
+<td>Robot Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio privé du Texas (anciens d'Ensemble), édité par lui-même sur Steam ; Tencent n'est entré que comme minoritaire en 2015.</td>
+<td><a href="https://en.wikipedia.org/wiki/Robot_Entertainment">Robot Entertainment, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Orcs_Must_Die!_2">Orcs Must Die! 2, Wikipédia</a>, <a href="https://store.steampowered.com/app/201790/Orcs_Must_Die_2/">Steam, page Orcs Must Die! 2</a></td>
+</tr>
+<tr>
+<td>Outlast</td>
+<td>2013</td>
+<td>Red Barrels</td>
+<td>CA</td>
+<td>Red Barrels</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio canadien indépendant, développeur et éditeur de son premier jeu.</td>
+<td>[Outlast (jeu vidéo), Wikipédia](https://en.wikipedia.org/wiki/Outlast_(video_game%29), <a href="https://en.wikipedia.org/wiki/Red_Barrels">Red Barrels, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Paladins</td>
+<td>2016</td>
+<td>Hi-Rez Studios</td>
+<td>US</td>
+<td>Hi-Rez Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Hi-Rez Studios, financé par ses fondateurs Erez Goren et Todd Harris, a édité le jeu lui-même en accès anticipé en septembre 2016. Tencent n'y a qu'une part minoritaire.</td>
+<td>[Paladins, Wikipédia (en)](https://en.wikipedia.org/wiki/Paladins_(video_game%29), <a href="https://store.steampowered.com/api/appdetails?appids=444090&amp;l=french">API de la boutique Steam, Paladins</a>, <a href="https://georgia.org/he/node/26426">Georgia.org - Hi-Rez Studios to expand Alpharetta headquarters, create 75 jobs</a>, <a href="https://web.archive.org/web/20160919045900/http://store.steampowered.com/app/444090/">Page Steam de Paladins archivée le 19/09/2016 (éditeur&nbsp;: Hi-Rez Studios)</a>, <a href="https://www.atlantajewishtimes.com/hi-rez-plays-gods/">Hi-Rez plays gods, Atlanta Jewish Times (08/06/2015)</a>, <a href="https://www.breakflip.com/actualites/123576.html">Hi-Rez et Tencent, Breakflip (05/01/2018)</a></td>
+</tr>
+<tr>
+<td>Palworld</td>
+<td>2024</td>
+<td>Pocketpair</td>
+<td>JP</td>
+<td>Pocketpair</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Auto-édité par Pocketpair, société privée japonaise ; la coentreprise Sony est postérieure et ne touche pas le jeu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Palworld">Palworld, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Pocketpair">Pocketpair, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Papers, Please</td>
+<td>2013</td>
+<td>3909 LLC (Lucas Pope)</td>
+<td></td>
+<td>3909 LLC</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité de façon indépendante par Lucas Pope seul via sa société 3909.</td>
+<td><a href="https://en.wikipedia.org/wiki/Papers,_Please">Papers, Please, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Path of Exile</td>
+<td>2013</td>
+<td>Grinding Gear Games</td>
+<td>NZ</td>
+<td>Grinding Gear Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Sorti en 1.0 sur Steam le 23 octobre 2013, développé et édité par Grinding Gear Games, studio indépendant d'Auckland ; Tencent n'a pris la majorité qu'en mai 2018, 4 ans et demi plus tard.</td>
+<td><a href="https://en.wikipedia.org/wiki/Path_of_Exile">Path of Exile, Wikipédia</a>, <a href="https://www.gameinformer.com/b/news/archive/2018/05/21/tencent-acquires-majority-stake-in-path-of-exile-39-s-developer.aspx">Tencent acquires majority stake in Path of Exile's developer, Game Informer</a>, <a href="https://store.steampowered.com/api/appdetails?appids=238960&amp;l=french">API boutique Steam, Path of Exile (appdetails)</a></td>
+</tr>
+<tr>
+<td>PEAK</td>
+<td>2025</td>
+<td>Team PEAK (Aggro Crab et Landfall)</td>
+<td>US</td>
+<td>Aggro Crab et Landfall</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Créé par Aggro Crab (Seattle, États-Unis) et Landfall (Stockholm, Suède), deux studios indépendants qui l'ont édité eux-mêmes.</td>
+<td><a href="https://store.steampowered.com/app/3527290/PEAK/">PEAK, page Steam</a>, [Landfall, Wikipédia](https://en.wikipedia.org/wiki/Landfall_(company%29), <a href="https://en.wikipedia.org/wiki/Aggro_Crab">Aggro Crab, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Phasmophobia</td>
+<td>2020</td>
+<td>Kinetic Games</td>
+<td>GB</td>
+<td>Kinetic Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Auto-édité par Kinetic Games, studio indé britannique, sans acquisition connue.</td>
+<td>[Phasmophobia (jeu vidéo), Wikipédia (en)](https://en.wikipedia.org/wiki/Phasmophobia_(video_game%29), <a href="https://en.wikipedia.org/wiki/Kinetic_Games">Kinetic Games, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Plague Inc: Evolved</td>
+<td>2014</td>
+<td>Ndemic Creations</td>
+<td>GB</td>
+<td>Ndemic Creations</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio britannique indépendant de James Vaughan, qui s'édite lui-même sur PC.</td>
+<td><a href="https://en.wikipedia.org/wiki/Plague_Inc:_Evolved">Plague Inc: Evolved, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Plague_Inc">Plague Inc., Wikipédia</a></td>
+</tr>
+<tr>
+<td>Plants vs. Zombies GOTY Edition</td>
+<td>2009</td>
+<td>PopCap Games</td>
+<td>US</td>
+<td>PopCap Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par PopCap Games, indépendant en mai 2009 ; Electronic Arts ne rachète PopCap que le 12 juillet 2011.</td>
+<td><a href="https://en.wikipedia.org/wiki/Plants_vs._Zombies">Plants vs. Zombies, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/PopCap_Games">PopCap Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=3590&amp;l=french">API de la boutique Steam, Plants vs. Zombies GOTY Edition</a></td>
+</tr>
+<tr>
+<td>Prison Architect</td>
+<td>2013</td>
+<td>Introversion Software</td>
+<td>GB</td>
+<td>Introversion Software</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio britannique privé qui éditait lui-même son alpha ; Paradox n'a racheté que la propriété du jeu en 2019, pas le studio.</td>
+<td><a href="https://en.wikipedia.org/wiki/Prison_Architect">Prison Architect, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Introversion_Software">Introversion Software, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Project Zomboid</td>
+<td>2013</td>
+<td>The Indie Stone</td>
+<td>GB</td>
+<td>The Indie Stone</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par The Indie Stone, petit studio indépendant, sans rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Project_Zomboid">Project Zomboid, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Psychonauts</td>
+<td>2006</td>
+<td>Double Fine Productions</td>
+<td>US</td>
+<td>Majesco Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Double Fine était indépendant (Microsoft ne le rachète qu'en 2019) ; la page Steam archivée en 2008 donne Majesco, éditeur américain coté sans groupe au-dessus.</td>
+<td><a href="https://en.wikipedia.org/wiki/Psychonauts">Psychonauts, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Double_Fine_Productions">Double Fine Productions, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Majesco_Entertainment">Majesco Entertainment, Wikipédia (en)</a>, <a href="https://web.archive.org/web/20080918072557/http://store.steampowered.com/app/3830/">Copie archive.org de la page Steam 3830 du 20080918072557</a>, <a href="https://store.steampowered.com/api/appdetails?appids=3830&amp;l=french">API de la boutique Steam, Psychonauts</a></td>
+</tr>
+<tr>
+<td>PUBG: Battlegrounds</td>
+<td>2017</td>
+<td>PUBG Corporation (Bluehole)</td>
+<td>KR</td>
+<td>Bluehole, Inc. (PUBG Corporation à partir de 2018)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Bluehole, société coréenne privée menée par son fondateur, a édité le jeu lui-même en accès anticipé le 23 mars 2017. Tencent n'y avait aucune part à la sortie (démentis de Bluehole en août et septembre 2017) ; le plus gros actionnaire, Chang Byung-gyu, détenait 20,6 % en 2018. La liste complète des actionnaires de 2017 n'a pas été lue.</td>
+<td><a href="https://en.wikipedia.org/wiki/PUBG:_Battlegrounds">PUBG: Battlegrounds, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=578080&amp;l=french">API de la boutique Steam, PUBG: Battlegrounds</a>, <a href="https://gamesbeat.com/inside-the-company-behind-sensation-playerunknowns-battlegrounds/">GamesBeat - Inside the company behind Playerunknown's Battlegrounds</a>, <a href="http://web.archive.org/web/20170324114147/http://steamspy.com:80/app/578080">Page SteamSpy de PUBG archivée le 24/03/2017 (éditeur&nbsp;: Bluehole, Inc.)</a>, <a href="https://gamesbeat.com/tencent-has-not-acquired-a-5-stake-in-playerunknowns-battlegrounds-studio-bluehole/">Tencent has not acquired a 5% stake in Playerunknown's Battlegrounds studio Bluehole, GamesBeat (29/09/2017)</a>, <a href="https://www.koreaherald.com/article/1655949">Bluehole, The Korea Herald (30/04/2018)</a></td>
+</tr>
+<tr>
+<td>R.E.P.O.</td>
+<td>2025</td>
+<td>semiwork</td>
+<td>SE</td>
+<td>semiwork</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par semiwork, petit studio suédois présenté par la presse comme indé, sans éditeur ni groupe.</td>
+<td><a href="https://en.wikipedia.org/wiki/R.E.P.O.">R.E.P.O., Wikipédia</a>, <a href="https://www.gamepressure.com/newsroom/lets-just-fail-quickly-how-a-game-meant-to-flop-became-a-steam-hi/z07dad">« Let's just fail quickly », Gamepressure</a>, <a href="https://store.steampowered.com/api/appdetails?appids=3241660&amp;l=english">API boutique Steam, R.E.P.O. (appdetails)</a></td>
+</tr>
+<tr>
+<td>Raft</td>
+<td>2018</td>
+<td>Redbeet Interactive</td>
+<td>SE</td>
+<td>Axolot Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio suédois indépendant dont l'éditeur Axolot Games (indie, détient 20 % de Redbeet selon Wikipédia) n'est rattaché à aucun groupe connu ; aucun rachat trouvé.</td>
+<td>[Raft, Wikipédia](https://en.wikipedia.org/wiki/Raft_(video_game%29), <a href="https://raft-game.com/presskit.html">Raft, dossier de presse</a>, <a href="https://axolotgames.com/">Axolot Games, site officiel</a>, <a href="https://store.steampowered.com/api/appdetails?appids=648800&amp;l=french">API boutique Steam, Raft (appdetails)</a></td>
+</tr>
+<tr>
+<td>Ready or Not</td>
+<td>2021</td>
+<td>VOID Interactive</td>
+<td>IE</td>
+<td>Team17 (Team17 Digital), jusqu'au 20 décembre 2021 ; VOID Interactive ensuite</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio irlandais sans propriétaire connu ; au lancement le 17 décembre 2021 l'éditeur Team17 était une société cotée sans actionnaire majoritaire, et le jeu est autoédité depuis le 20 décembre 2021.</td>
+<td>[Ready or Not, Wikipédia](https://en.wikipedia.org/wiki/Ready_or_Not_(video_game%29), <a href="https://kotaku.com/game-loses-publisher-days-after-devs-remind-fans-about-1848258819">Game loses publisher days after devs remind fans about school shooting level, Kotaku</a>, <a href="https://en.wikipedia.org/wiki/Team17">Team17, Wikipédia</a>, <a href="https://gamespress.com/VOID-Interactives-Ready-or-Not-Passes-9-Million-Sold-Milestone-Ahead-o">VOID Interactive, communiqué sur 9 millions de ventes (GamesPress)</a>, <a href="https://www.irishexaminer.com/business/companies/arid-41680274.html">Cork video game studio urges greater backing, Irish Examiner</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1144200&amp;l=french">API boutique Steam, Ready or Not (appdetails)</a></td>
+</tr>
+<tr>
+<td>Realm of the Mad God</td>
+<td>2012</td>
+<td>Wild Shadow Studios</td>
+<td></td>
+<td>Wild Shadow Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Wild Shadow Studios éditait le jeu lui-même à la sortie Steam de février 2012 ; Kabam ne le rachète qu'en juin 2012. Pays du studio non établi.</td>
+<td><a href="https://en.wikipedia.org/wiki/Realm_of_the_Mad_God">Realm of the Mad God, Wikipédia (en)</a>, <a href="https://pcgamer.com/realm-of-the-mad-god-devs-acquired-by-social-games-company-kabam">PC Gamer, 19 juin 2012</a>, <a href="https://en.wikipedia.org/wiki/Spry_Fox">Spry Fox, Wikipédia (en)</a>, <a href="https://web.archive.org/web/20120302111144/http://store.steampowered.com/app/200210/">Copie archive.org de la page Steam 200210 du 20120302111144</a>, <a href="https://store.steampowered.com/api/appdetails?appids=200210&amp;l=french">API de la boutique Steam, Realm of the Mad God</a></td>
+</tr>
+<tr>
+<td>RimWorld</td>
+<td>2016</td>
+<td>Ludeon Studios</td>
+<td>CA</td>
+<td>Ludeon Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Ludeon Studios, société canadienne de Tynan Sylvester, sans groupe propriétaire.</td>
+<td><a href="https://en.wikipedia.org/wiki/RimWorld">RimWorld, Wikipédia</a>, <a href="https://store.steampowered.com/app/294100/RimWorld/">RimWorld, page Steam</a></td>
+</tr>
+<tr>
+<td>Risk of Rain</td>
+<td>2013</td>
+<td>Hopoo Games</td>
+<td>US</td>
+<td>Chucklefish</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Deux étudiants de Seattle, édités par Chucklefish, éditeur privé de Londres sans groupe connu derrière.</td>
+<td><a href="https://en.wikipedia.org/wiki/Risk_of_Rain">Risk of Rain, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Chucklefish">Chucklefish, Wikipédia</a>, <a href="https://www.geekwire.com/2024/founders-at-seattle-studio-hopoo-games-which-made-risk-of-rain-are-joining-valve/">GeekWire, Hopoo Games rejoint Valve</a></td>
+</tr>
+<tr>
+<td>Risk of Rain 2</td>
+<td>2019</td>
+<td>Hopoo Games</td>
+<td>US</td>
+<td>Gearbox Publishing</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Hopoo était indépendant et Gearbox, éditeur, restait un studio indépendant de Randy Pitchford jusqu'à son rachat par Embracer en 2021.</td>
+<td><a href="https://en.wikipedia.org/wiki/Risk_of_Rain_2">Risk of Rain 2, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Gearbox_Software">Gearbox Software, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Robocraft</td>
+<td>2014</td>
+<td>Freejam</td>
+<td>GB</td>
+<td>Freejam</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Freejam, studio britannique ; accès anticipé sur Steam en 2014 (jour non établi), version 1.0 le 24 août 2017. Aucun rachat connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Robocraft">Robocraft, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=301520&amp;l=french">API de la boutique Steam, Robocraft</a></td>
+</tr>
+<tr>
+<td>Rocket League</td>
+<td>2015</td>
+<td>Psyonix</td>
+<td>US</td>
+<td>Psyonix</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Psyonix, alors indépendant ; Epic ne l'a racheté qu'en 2019.</td>
+<td><a href="https://en.wikipedia.org/wiki/Rocket_League">Rocket League, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Psyonix">Psyonix, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Rogue Legacy</td>
+<td>2013</td>
+<td>Cellar Door Games</td>
+<td>CA</td>
+<td>Cellar Door Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio de deux frères à Toronto, développé et édité par lui-même, financé sur ses fonds propres.</td>
+<td><a href="https://en.wikipedia.org/wiki/Rogue_Legacy">Rogue Legacy, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Cellar_Door_Games">Cellar Door Games, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>2013</td>
+<td>Facepunch Studios</td>
+<td>GB</td>
+<td>Facepunch Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Facepunch, société privée sans investisseur ni rachat connus.</td>
+<td>[Rust, Wikipédia (en)](https://en.wikipedia.org/wiki/Rust_(video_game%29), <a href="https://en.wikipedia.org/wiki/Facepunch_Studios">Facepunch Studios, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Sanctum 2</td>
+<td>2013</td>
+<td>Coffee Stain Studios</td>
+<td>SE</td>
+<td>Coffee Stain Studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Coffee Stain était indépendant en mai 2013 et éditait le jeu lui-même ; THQ Nordic ne le rachète qu'en novembre 2018.</td>
+<td><a href="https://en.wikipedia.org/wiki/Sanctum_2">Sanctum 2, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Coffee_Stain_Studios">Coffee Stain Studios, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=210770&amp;l=french">API de la boutique Steam, Sanctum 2</a></td>
+</tr>
+<tr>
+<td>Schedule I</td>
+<td>2025</td>
+<td>TVGS (Tyler's Video Game Studio)</td>
+<td>AU</td>
+<td>TVGS</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par TVGS, petit studio australien, sans éditeur ni groupe mentionné ; accès anticipé le 24 mars 2025.</td>
+<td>[Schedule I (jeu vidéo), Wikipédia](https://en.wikipedia.org/wiki/Schedule_I_(video_game%29), <a href="https://store.steampowered.com/api/appdetails?appids=3164500&amp;l=english">API boutique Steam, Schedule I (appdetails)</a></td>
+</tr>
+<tr>
+<td>Scrap Mechanic</td>
+<td>2016</td>
+<td>Axolot Games</td>
+<td>SE</td>
+<td>Axolot Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Axolot Games, studio suédois sans groupe propriétaire.</td>
+<td><a href="https://en.wikipedia.org/wiki/Scrap_Mechanic">Scrap Mechanic, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Serious Sam 3: BFE</td>
+<td>2011</td>
+<td>Croteam</td>
+<td>HR</td>
+<td>Devolver Digital</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Croteam, studio croate indépendant, édité par Devolver Digital, éditeur indépendant ; Devolver ne rachète Croteam qu'en octobre 2020.</td>
+<td><a href="https://en.wikipedia.org/wiki/Serious_Sam_3:_BFE">Serious Sam 3: BFE, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Croteam">Croteam, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=41070&amp;l=french">API de la boutique Steam, Serious Sam 3: BFE</a></td>
+</tr>
+<tr>
+<td>Shovel Knight</td>
+<td>2014</td>
+<td>Yacht Club Games</td>
+<td>US</td>
+<td>Yacht Club Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio indépendant de Los Angeles, financé par Kickstarter, qui édite lui-même.</td>
+<td><a href="https://en.wikipedia.org/wiki/Shovel_Knight">Shovel Knight, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Yacht_Club_Games">Yacht Club Games, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Sifu</td>
+<td>2023</td>
+<td>Sloclap</td>
+<td>FR</td>
+<td>Sloclap et Kepler Interactive (Steam)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Sloclap est un studio indépendant et Kepler Interactive appartient à ses studios membres ; NetEase n'y est que minoritaire (120 M$ en septembre 2021). Sortie Steam le 28 mars 2023, après la sortie initiale du 8 février 2022 sur PS4, PS5 et Epic Games Store.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=2138710&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Sifu</a>, [Sifu, Wikipédia (en)](https://en.wikipedia.org/wiki/Sifu_(video_game%29), <a href="https://en.wikipedia.org/wiki/Kepler_Interactive">Kepler Interactive, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Sloclap">Sloclap, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Slay the Spire</td>
+<td>2017</td>
+<td>Mega Crit</td>
+<td>US</td>
+<td>Mega Crit</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité sur PC par Mega Crit, studio de Seattle ; Humble n'intervient que pour les consoles et le mobile.</td>
+<td><a href="https://en.wikipedia.org/wiki/Slay_the_Spire">Slay the Spire, Wikipédia</a>, <a href="https://store.steampowered.com/app/646570/Slay_the_Spire/">Slay the Spire, page Steam</a>, <a href="https://en.wikipedia.org/wiki/Humble_Bundle">Humble Bundle, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Sons of the Forest</td>
+<td>2023</td>
+<td>Endnight Games</td>
+<td>CA</td>
+<td>Newnight</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio indé de Vancouver, auteur de The Forest, dont Newnight est l'éditeur affiché sur Steam ; aucun groupe ni rachat trouvé.</td>
+<td><a href="https://en.wikipedia.org/wiki/Sons_of_the_Forest">Sons of the Forest, Wikipédia</a>, <a href="http://canadiangamedevs.com/blog/sons-of-the-forest-announced-more-details-coming-next-year">Sons of the Forest announced, Canadian Game Devs</a>, [The Forest, Wikipédia](https://en.wikipedia.org/wiki/The_Forest_(video_game%29), <a href="https://store.steampowered.com/api/appdetails?appids=1326470&amp;l=french">API boutique Steam, Sons of the Forest (appdetails)</a></td>
+</tr>
+<tr>
+<td>Space Engineers</td>
+<td>2013</td>
+<td>Keen Software House</td>
+<td>CZ</td>
+<td>Keen Software House</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio de Prague fondé par Marek Rosa, décrit comme indépendant, qui édite lui-même le jeu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Space_Engineers">Space Engineers, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Keen_Software_House">Keen Software House, Wikipédia</a></td>
+</tr>
+<tr>
+<td>SpeedRunners</td>
+<td>2013</td>
+<td>DoubleDutch Games</td>
+<td>NL</td>
+<td>tinyBuild</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>DoubleDutch Games, studio néerlandais, édité par tinyBuild, éditeur indépendant ; accès anticipé le 26 août 2013.</td>
+<td><a href="https://en.wikipedia.org/wiki/SpeedRunners">SpeedRunners, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=207140&amp;l=french">API de la boutique Steam, SpeedRunners</a></td>
+</tr>
+<tr>
+<td>Spelunky</td>
+<td>2013</td>
+<td>Mossmouth (Derek Yu)</td>
+<td>US</td>
+<td>Mossmouth</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Remake PC de Derek Yu, société Mossmouth ; Microsoft n'a publié que la version Xbox 360 de 2012.</td>
+<td><a href="https://en.wikipedia.org/wiki/Spelunky">Spelunky (jeu vidéo 2012), Wikipédia</a></td>
+</tr>
+<tr>
+<td>Starbound</td>
+<td>2013</td>
+<td>Chucklefish</td>
+<td>GB</td>
+<td>Chucklefish</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Chucklefish, société privée de Londres, sans groupe connu derrière.</td>
+<td><a href="https://en.wikipedia.org/wiki/Starbound">Starbound, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Chucklefish">Chucklefish, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Stardew Valley</td>
+<td>2016</td>
+<td>ConcernedApe (Eric Barone, seul développeur)</td>
+<td>US</td>
+<td>Chucklefish</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Créé par un développeur solo (ConcernedApe) et édité à la sortie par Chucklefish, éditeur londonien indépendant et autofinancé, sans groupe derrière.</td>
+<td><a href="https://en.wikipedia.org/wiki/Stardew_Valley">Stardew Valley, Wikipédia</a>, <a href="https://chucklefish.org/presskit/">Chucklefish, dossier de presse</a>, <a href="https://en.wikipedia.org/wiki/Chucklefish">Chucklefish, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Eric_Barone">Eric Barone, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=413150&amp;l=french">API boutique Steam, Stardew Valley (appdetails)</a></td>
+</tr>
+<tr>
+<td>Super Hexagon</td>
+<td>2012</td>
+<td>Terry Cavanagh (développeur indépendant)</td>
+<td></td>
+<td>Terry Cavanagh (auto-édité)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Créé et édité par un seul développeur indépendant.</td>
+<td><a href="https://en.wikipedia.org/wiki/Super_Hexagon">Super Hexagon, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=221640">Steam, page Super Hexagon (appdetails)</a></td>
+</tr>
+<tr>
+<td>Super Meat Boy</td>
+<td>2010</td>
+<td>Team Meat</td>
+<td>US</td>
+<td>Team Meat</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Team Meat, petit studio américain indépendant.</td>
+<td><a href="https://en.wikipedia.org/wiki/Super_Meat_Boy">Super Meat Boy, Wikipédia</a>, <a href="https://store.steampowered.com/api/appdetails?appids=40800">Steam, page Super Meat Boy (appdetails)</a></td>
+</tr>
+<tr>
+<td>Supermarket Simulator</td>
+<td>2024</td>
+<td>Nokta Games</td>
+<td>TR</td>
+<td>Nokta Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par Nokta Games, studio turc décrit par son propre communiqué comme « independent game studio ».</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=2670630&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Supermarket Simulator</a>, <a href="https://gameworldobserver.com/?p=23296">Game World Observer, Supermarket Simulator</a>, <a href="https://www.gamespress.com/Supermarket-Simulator-Exits-Early-Access-and-Launches-V10-on-PC">Communiqué Nokta Games, sortie 1.0</a></td>
+</tr>
+<tr>
+<td>Tabletop Simulator</td>
+<td>2015</td>
+<td>Berserk Games</td>
+<td>US</td>
+<td>Berserk Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Berserk Games, petit studio américain sans groupe propriétaire connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Tabletop_Simulator">Tabletop Simulator, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Terraria</td>
+<td>2011</td>
+<td>Re-Logic</td>
+<td>US</td>
+<td>Re-Logic</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par Re-Logic, studio indépendant (505 Games n'a édité que les versions consoles).</td>
+<td><a href="https://en.wikipedia.org/wiki/Terraria">Terraria, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>The Binding of Isaac</td>
+<td>2011</td>
+<td>Edmund McMillen et Florian Himsl (indépendants)</td>
+<td>US</td>
+<td>Edmund McMillen (auto-édité)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Deux développeurs indépendants, auto-édités à la sortie.</td>
+<td>[The Binding of Isaac, Wikipédia](https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game%29)</td>
+</tr>
+<tr>
+<td>The Binding of Isaac: Rebirth</td>
+<td>2014</td>
+<td>Nicalis, Edmund McMillen</td>
+<td>US</td>
+<td>Nicalis</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Nicalis, société privée américaine sans propriétaire cité ; l'original est de McMillen.</td>
+<td><a href="https://en.wikipedia.org/wiki/The_Binding_of_Isaac:_Rebirth">The Binding of Isaac: Rebirth, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Nicalis">Nicalis, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>The Escapists</td>
+<td>2014</td>
+<td>Mouldy Toof Studios (Chris Davis)</td>
+<td>GB</td>
+<td>Team17</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développeur solo édité par Team17, éditeur contrôlé par sa dirigeante Debbie Bestwick après un rachat par la direction en 2010.</td>
+<td><a href="https://www.team17.com/news/indie-prison-break-out-game-the-escapists-now-available-on-steam-early-access">Team17, communiqué du 20 août 2014</a>, <a href="https://en.wikipedia.org/wiki/Team17">Team17, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/The_Escapists">The Escapists, Wikipédia</a></td>
+</tr>
+<tr>
+<td>The Forest</td>
+<td>2014</td>
+<td>Endnight Games</td>
+<td>CA</td>
+<td>Endnight Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par Endnight Games, studio canadien sans parent connu (Newnight n'édite que Sons of the Forest).</td>
+<td>[The Forest, Wikipédia (en)](https://en.wikipedia.org/wiki/The_Forest_(video_game%29), <a href="https://en.wikipedia.org/wiki/Sons_of_the_Forest">Sons of the Forest, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>The Planet Crafter</td>
+<td>2022</td>
+<td>Miju Games</td>
+<td>FR</td>
+<td>Miju Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et auto-édité par Miju Games, studio français qui se décrit comme indépendant.</td>
+<td><a href="https://en.wikipedia.org/wiki/The_Planet_Crafter">The Planet Crafter, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1284190&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, The Planet Crafter</a></td>
+</tr>
+<tr>
+<td>The Stanley Parable</td>
+<td>2013</td>
+<td>Galactic Cafe (Davey Wreden, William Pugh)</td>
+<td>US</td>
+<td>Galactic Cafe</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Remake autonome de 2013 fait et édité par le duo Wreden et Pugh sous le nom Galactic Cafe.</td>
+<td><a href="https://en.wikipedia.org/wiki/The_Stanley_Parable">The Stanley Parable, Wikipédia</a></td>
+</tr>
+<tr>
+<td>The Walking Dead</td>
+<td>2012</td>
+<td>Telltale Games</td>
+<td>US</td>
+<td>Telltale Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Telltale Games était indépendant et a édité le jeu lui-même. Il comptait environ 125 personnes fin 2012&nbsp;: la taille ne compte pas dans la règle.</td>
+<td>[The Walking Dead (video game), Wikipédia (en)](https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game%29), <a href="https://en.wikipedia.org/wiki/Telltale_Games">Telltale Games, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=207610&amp;l=french">API de la boutique Steam, The Walking Dead</a></td>
+</tr>
+<tr>
+<td>The Witcher 3: Wild Hunt</td>
+<td>2015</td>
+<td>CD Projekt Red</td>
+<td>PL</td>
+<td>CD Projekt</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>CD Projekt Red est une division de CD PROJEKT S.A., cotée à Varsovie sans actionnaire majoritaire (les quatre fondateurs détenaient ensemble 35,8 % jusqu'en février 2015), qui a édité le jeu lui-même sur Steam. Nuance&nbsp;: la même société possédait aussi GOG, une boutique de jeux PC ; GOG était sa filiale, pas son propriétaire. Warner Bros. et Bandai Namco n'ont distribué que les boîtes.</td>
+<td><a href="https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt">The Witcher 3: Wild Hunt, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=292030&amp;l=french">API de la boutique Steam, The Witcher 3: Wild Hunt</a>, <a href="https://cdprojekt.com/en/media/news/the-cd-projekt-group-summarizes-the-release-of-the-witcher-3">CD Projekt - The CD Projekt Group summarizes the release of The Witcher 3</a>, <a href="https://www.cdprojekt.com/en/capital-group/history/">CD PROJEKT, historique du groupe</a>, <a href="https://www.cdprojekt.com/en/wp-content/uploads-en/2016/02/RB_2-2015_-_appendix_eng.pdf">CD PROJEKT, rapport courant 2/2015 (fin de l'accord des fondateurs)</a>, <a href="https://www.cdprojekt.com/en/wp-content/uploads-en/2016/02/RB_12-2015_eng.pdf">CD PROJEKT, rapport courant 12/2015 (actionnaires à l'assemblée du 28/05/2015)</a>, <a href="https://www.cdprojekt.com/en/wp-content/uploads-en/2016/02/Management_Board_report_on_CD_PROJEKT_S.A._activities_in_2014.pdf">CD PROJEKT, rapport du directoire sur 2014 (sociétés du groupe)</a>, <a href="http://web.archive.org/web/20150521040148/http://store.steampowered.com:80/app/292030/?">Page Steam de The Witcher 3 archivée le 21/05/2015 (éditeur&nbsp;: CD PROJEKT RED)</a>, <a href="https://cdprojekt.com/en/media/news/namco-bandai-to-distribute-the-witcher-3-in-western-europe">Namco Bandai to distribute The Witcher 3 in Western Europe, CD PROJEKT</a></td>
+</tr>
+<tr>
+<td>This War of Mine</td>
+<td>2014</td>
+<td>11 bit studios</td>
+<td>PL</td>
+<td>11 bit studios</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio coté à la Bourse de Varsovie, développeur et éditeur ; aucun groupe majoritaire mentionné.</td>
+<td><a href="https://en.wikipedia.org/wiki/This_War_of_Mine">This War of Mine, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/11_Bit_Studios">11 bit studios, Wikipédia</a></td>
+</tr>
+<tr>
+<td>To the Moon</td>
+<td>2011</td>
+<td>Freebird Games</td>
+<td>CA</td>
+<td>Freebird Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu de Kan Gao, concepteur canadien, édité par son studio. Sorti en novembre 2011 ; l'API de Steam date la page du 7 septembre 2012, Wikipédia parle de Steam dès novembre 2011.</td>
+<td>[To the Moon (video game), Wikipédia (en)](https://en.wikipedia.org/wiki/To_the_Moon_(video_game%29), <a href="https://store.steampowered.com/api/appdetails?appids=206440&amp;l=french">API de la boutique Steam, To the Moon</a></td>
+</tr>
+<tr>
+<td>Torchlight</td>
+<td>2009</td>
+<td>Runic Games</td>
+<td>US</td>
+<td>Runic Games (page Steam archivée le 01/03/2010)</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Runic Games était indépendant à la sortie Steam d'octobre 2009, et la page Steam archivée le 01/03/2010 le donne comme éditeur. Fragile&nbsp;: Wikipédia cite Perfect World Entertainment comme éditeur, et Perfect World prend la majorité du studio en 2010.</td>
+<td><a href="https://en.wikipedia.org/wiki/Runic_Games">Runic Games, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Torchlight">Torchlight, Wikipédia (en)</a>, <a href="https://www.runicgames.com/blog/2009/10/13/breaking-torchlight-available-on-steam-starting-oct-27/">Breaking: Torchlight available on Steam starting Oct 27, Runic Games</a>, <a href="https://web.archive.org/web/20100301090309/http://store.steampowered.com/app/41500/">Torchlight, page Steam archivée le 01/03/2010</a>, <a href="https://store.steampowered.com/api/appdetails?appids=41500&amp;l=french">API de la boutique Steam, Torchlight</a></td>
+</tr>
+<tr>
+<td>Transistor</td>
+<td>2014</td>
+<td>Supergiant Games</td>
+<td>US</td>
+<td>Supergiant Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio indépendant de San Francisco, qui a choisi l'autoédition.</td>
+<td>[Transistor, Wikipédia](https://en.wikipedia.org/wiki/Transistor_(video_game%29), <a href="https://en.wikipedia.org/wiki/Supergiant_Games">Supergiant Games, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Trine</td>
+<td>2009</td>
+<td>Frozenbyte</td>
+<td>FI</td>
+<td>Frozenbyte (Steam) ; Nobilis édite les versions boîte et console</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio finlandais privé ; sur Steam le jeu est publié par Frozenbyte, Nobilis ne publiant que les versions boîte.</td>
+<td>[Trine, Wikipédia](https://en.wikipedia.org/wiki/Trine_(video_game%29), <a href="https://en.wikipedia.org/wiki/Frozenbyte">Frozenbyte, Wikipédia</a>, <a href="https://store.steampowered.com/oldnews/2626">Steam, annonce Valve du 26 juin 2009 (précommande de Trine)</a>, <a href="https://store.steampowered.com/app/35700/Trine_Enchanted_Edition/">Steam, page Trine Enchanted Edition</a></td>
+</tr>
+<tr>
+<td>Trine 2</td>
+<td>2011</td>
+<td>Frozenbyte</td>
+<td>FI</td>
+<td>Frozenbyte</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio finlandais privé qui édite lui-même le jeu sur PC.</td>
+<td><a href="https://en.wikipedia.org/wiki/Trine_2">Trine 2, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Frozenbyte">Frozenbyte, Wikipédia</a></td>
+</tr>
+<tr>
+<td>Undertale</td>
+<td>2015</td>
+<td>tobyfox (Toby Fox)</td>
+<td>US</td>
+<td>tobyfox</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Créé et auto-édité sur PC par Toby Fox, développeur indépendant, sans éditeur tiers.</td>
+<td><a href="https://store.steampowered.com/api/appdetails?appids=391540&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Undertale</a>, <a href="https://en.wikipedia.org/wiki/Undertale">Undertale, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Unturned</td>
+<td>2014</td>
+<td>Smartly Dressed Games</td>
+<td>CA</td>
+<td>Smartly Dressed Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité sur PC par Smartly Dressed Games, petit studio de Calgary (Canada), sans groupe derrière ; 505 Games n'intervient que sur les versions console de 2020.</td>
+<td><a href="https://en.wikipedia.org/wiki/Unturned">Unturned, Wikipédia</a>, <a href="https://smartlydressedgames.com/">Smartly Dressed Games, site officiel</a>, <a href="https://en.wikipedia.org/wiki/Smartly_Dressed_Games">Smartly Dressed Games, Wikipédia</a>, <a href="https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=304930&amp;count=3&amp;maxlength=200&amp;enddate=1404800000">Annonces Steam d'Unturned (flux ISteamNews), juillet 2014</a>, <a href="https://store.steampowered.com/api/appdetails?appids=304930&amp;l=french">API boutique Steam, Unturned (appdetails)</a></td>
+</tr>
+<tr>
+<td>Vampire Survivors</td>
+<td>2021</td>
+<td>poncle</td>
+<td>GB</td>
+<td>poncle</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et édité par poncle, petite structure de Luca Galante, sans groupe propriétaire connu.</td>
+<td><a href="https://en.wikipedia.org/wiki/Vampire_Survivors">Vampire Survivors, Wikipédia</a>, <a href="https://store.steampowered.com/app/1794680/Vampire_Survivors/">Vampire Survivors, page Steam</a></td>
+</tr>
+<tr>
+<td>VVVVVV</td>
+<td>2010</td>
+<td>Terry Cavanagh</td>
+<td>IE</td>
+<td>Terry Cavanagh</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Jeu d'un développeur seul, l'Irlandais Terry Cavanagh, qui l'a édité lui-même.</td>
+<td><a href="https://en.wikipedia.org/wiki/VVVVVV">VVVVVV, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Terry_Cavanagh">Terry Cavanagh, Wikipedia (page d'homonymie)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=70300&amp;l=french">API de la boutique Steam, VVVVVV</a></td>
+</tr>
+<tr>
+<td>Wakfu</td>
+<td>2014</td>
+<td>Ankama Studio (groupe Ankama)</td>
+<td>FR</td>
+<td>Ankama Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>À la date de sortie Steam (2014), Ankama appartenait à ses trois cofondateurs ; Média Participations n'est entré qu'en 2017 et reste minoritaire.</td>
+<td><a href="https://store.steampowered.com/app/215080/WAKFU/">Boutique Steam, WAKFU</a>, <a href="https://en.wikipedia.org/wiki/Ankama">Ankama, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Wakfu_(video_game%29), [Le Journal des Entreprises, Anthony Roux, président d'Ankama](https://www.lejournaldesentreprises.com/article/anthony-roux-president-dankama-depuis-lentree-de-notre-nouvel-actionnaire-cest-le-jour-et-la-nuit-11250">Ankama, Wikipédia (en), Wakfu</a>)</td>
+</tr>
+<tr>
+<td>War Thunder</td>
+<td>2013</td>
+<td>Gaijin Entertainment</td>
+<td></td>
+<td>Gaijin Entertainment</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Gaijin Entertainment était indépendant et a édité le jeu lui-même. Son effectif, autour de cent personnes vers 2014, ne compte pas dans la règle.</td>
+<td><a href="https://en.wikipedia.org/wiki/War_Thunder">War Thunder, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=236390&amp;l=french">API de la boutique Steam, War Thunder</a>, <a href="https://www.pcgamesn.com/gaijin-entertainment-free-play-vs-premium-we-re-not-greedy-bastards-here">Gaijin Entertainment on free-to-play vs premium, PCGamesN</a>, <a href="https://en.wikipedia.org/wiki/Gaijin_Entertainment">Gaijin Entertainment, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Warframe</td>
+<td>2013</td>
+<td>Digital Extremes</td>
+<td>CA</td>
+<td>Digital Extremes</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Digital Extremes appartenait à ses fondateurs et à ses salariés (environ 67 % pour James Schmalz, d'après l'annonce de Sumpo à la bourse de Hong Kong en octobre 2014) et a édité le jeu lui-même sur Steam le 25 mars 2013. Le groupe Leyou n'en prend la majorité qu'en juillet 2015.</td>
+<td><a href="https://en.wikipedia.org/wiki/Warframe">Warframe, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=230410&amp;l=french">API de la boutique Steam, Warframe</a>, <a href="https://www.pcgamer.com/the-story-of-warframe-how-a-game-no-publisher-wanted-found-26-million-players">PC Gamer - The story of Warframe</a>, <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2014/1014/ltn20141014641.pdf">Sumpo Food Holdings, annonce à la bourse de Hong Kong du 14/10/2014 (actionnaires de Digital Extremes)</a>, <a href="https://www.lexpert.ca/big-deals/leyou-technologies-acquires-39-of-digital-extremes-for-us65-million/350641">Leyou Technologies acquires 39% of Digital Extremes, Lexpert (2016)</a>, <a href="http://web.archive.org/web/20131215172018/http://store.steampowered.com/app/230410/">Page Steam de Warframe archivée le 15/12/2013 (éditeur&nbsp;: Digital Extremes)</a></td>
+</tr>
+<tr>
+<td>Wartales</td>
+<td>2021</td>
+<td>Shiro Games</td>
+<td>FR</td>
+<td>Shiro Unlimited (label d'édition de Shiro Games) ; la boutique affiche aujourd'hui Shiro Games</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Développé et publié par Shiro Games via son propre label d'édition Shiro Unlimited.</td>
+<td><a href="https://rpgsite.net/news/11969-open-world-tactical-rpg-wartales-enters-steam-early-access-on-december-1">RPG Site, Wartales en accès anticipé le 1er décembre</a>, <a href="https://en.wikipedia.org/wiki/Wartales">Wartales, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=1527950&amp;l=english&amp;cc=fr">Boutique Steam, API appdetails, Wartales</a>, <a href="https://en.wikipedia.org/wiki/Shiro_Games">Shiro Games, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Wolcen: Lords of Mayhem</td>
+<td>2016</td>
+<td>WOLCEN Studio</td>
+<td>FR</td>
+<td>WOLCEN Studio</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio niçois indépendant, financé par Kickstarter, qui a édité le jeu lui-même ; accès anticipé le 24 mars 2016.</td>
+<td><a href="https://www.gamersyde.com/news_wolcen_lords_of_mayhem_acces_anticipe-17708_en.html">Gamersyde, 24 mars 2016 (communiqué)</a>, <a href="https://web.archive.org/web/20160601232355/http://store.steampowered.com/app/424370/">Copie archive.org de la page Steam 424370 du 20160601232355</a>, <a href="https://en.wikipedia.org/wiki/Wolcen:_Lords_of_Mayhem">Wolcen: Lords of Mayhem, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=424370&amp;l=french">API de la boutique Steam, Wolcen: Lords of Mayhem</a></td>
+</tr>
+<tr>
+<td>World of Goo</td>
+<td>2008</td>
+<td>2D Boy</td>
+<td>US</td>
+<td>2D Boy</td>
+<td>indépendant</td>
+<td>oui</td>
+<td>Studio de deux personnes à San Francisco, qui a édité le jeu lui-même.</td>
+<td><a href="https://en.wikipedia.org/wiki/World_of_Goo">World of Goo, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=22000&amp;l=french">API de la boutique Steam, World of Goo</a></td>
+</tr>
+<tr>
+<td>Z1 Battle Royale</td>
+<td>2016</td>
+<td>Daybreak Game Company</td>
+<td>US</td>
+<td>Daybreak Game Company</td>
+<td>cas limite</td>
+<td>non</td>
+<td>Deux lectures. Comme jeu à part (H1Z1: King of the Kill), il sort sur Steam le 17 février 2016, édité par Daybreak, alors détenu par un investisseur&nbsp;: il passerait. Mais son mode battle royale était vendu sur Steam dès le 15 janvier 2015 dans H1Z1, édité par Sony Online Entertainment, qui appartenait encore à Sony&nbsp;: il ne passerait pas. Dans le doute, écarté. S'il entrait, il serait dans les quinze premiers d'octobre 2017 à mai 2020, au mieux dixième. Trouvé par le balayage des 794 jeux.</td>
+<td><a href="https://web.archive.org/web/20150116090953/http://store.steampowered.com/app/295110/">Page Steam de H1Z1 archivée le 16/01/2015 (éditeur&nbsp;: Sony Online Entertainment)</a>, <a href="https://www.pcgamer.com/battle-royale-modder-brendan-greene-on-his-official-h1z1-mode/">Battle Royale modder Brendan Greene on his official H1Z1 mode, PC Gamer (21/01/2015)</a>, <a href="https://www.gematsu.com/2015/02/sony-online-entertainment-acquired-columbus-nova">Sony Online Entertainment acquired by Columbus Nova, Gematsu (02/02/2015)</a>, <a href="https://gamedeveloper.com/business/one-becomes-two-as-daybreak-splits-i-h1z1-i-into-a-pair-of-20-games">One becomes two as Daybreak splits H1Z1 into a pair of $20 games, Game Developer (2016)</a>, <a href="https://web.archive.org/web/20160221213341/http://store.steampowered.com/app/433850/">Page Steam de H1Z1: King of the Kill archivée le 21/02/2016 (éditeur&nbsp;: Daybreak Game Company)</a>, <a href="https://kotaku.com/one-video-game-company-has-murky-ties-to-trump-s-lawyer-1825896842">One video game company has murky ties to Trump's lawyer, Kotaku (09/05/2018)</a></td>
+</tr>
+<tr>
+<td>Bastion</td>
+<td>2011</td>
+<td>Supergiant Games</td>
+<td>US</td>
+<td>Warner Bros. Interactive Entertainment</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Supergiant Games est indépendant, mais Bastion est sorti chez Warner Bros. Interactive Entertainment, que la règle exclut. Supergiant n'en devient l'éditeur qu'en septembre 2019.</td>
+<td>[Bastion (video game), Wikipédia](https://en.wikipedia.org/wiki/Bastion_(video_game%29)</td>
+</tr>
+<tr>
+<td>Dying Light</td>
+<td>2015</td>
+<td>Techland</td>
+<td>PL</td>
+<td>Warner Bros. Interactive Entertainment (mention légale de la page Steam ; le champ éditeur affiche Techland)</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Techland était indépendant, mais le jeu était édité et distribué par Warner Bros.&nbsp;: la mention légale de sa page Steam à la sortie et le communiqué de Warner Bros. de mai 2013 le disent, même si le champ éditeur de Steam affiche Techland. Trouvé par le balayage des 794 jeux ; non relevé mois par mois.</td>
+<td><a href="https://web.archive.org/web/20150127164036/http://store.steampowered.com/app/239140/">Page Steam de Dying Light archivée le 27/01/2015 (mention légale Warner Bros.)</a>, <a href="https://news.cision.com/warner-bros--home-entertainment-group/r/warner-bros--interactive-entertainment-wishes-gamers--good-night--good-luck--in-dying-light,c9418578">Warner Bros. Interactive Entertainment wishes gamers good night, good luck in Dying Light, communiqué (23/05/2013)</a></td>
+</tr>
+<tr>
+<td>Garry's Mod</td>
+<td>2006</td>
+<td>Facepunch Studios</td>
+<td>GB</td>
+<td>Valve</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Le studio est indépendant, mais le jeu est édité par Valve sur Steam, ce que la règle exclut.</td>
+<td><a href="https://en.wikipedia.org/wiki/Garry%27s_Mod">Garry's Mod, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=4000&amp;cc=fr&amp;l=french&amp;filters=release_date,developers,publishers">API de la boutique Steam, appid 4000</a>, <a href="https://en.wikipedia.org/wiki/Facepunch_Studios">Facepunch Studios, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Human Fall Flat</td>
+<td>2016</td>
+<td>No Brakes Games</td>
+<td>LT</td>
+<td>Curve Digital</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>No Brakes Games est indépendant, mais l'éditeur, Curve Digital, appartenait depuis janvier 2016 au groupe Catalis, décrit par GamesBeat comme un conglomérat technologique&nbsp;: la règle demande un éditeur indépendant.</td>
+<td><a href="https://en.wikipedia.org/wiki/Human_Fall_Flat">Human Fall Flat, Wikipédia</a>, <a href="https://en.wikipedia.org/wiki/Curve_Games">Curve Games, Wikipédia</a>, <a href="https://gamesbeat.com/tech-company-catalis-forms-entertainment-division-after-acquiring-studio-curve-digital/">Catalis forms entertainment division after acquiring Curve Digital, GamesBeat</a></td>
+</tr>
+<tr>
+<td>Mark of the Ninja</td>
+<td>2012</td>
+<td>Klei Entertainment</td>
+<td>CA</td>
+<td>Microsoft Studios</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Klei était indépendant, mais la page Steam archivée le 15/12/2013 donne Microsoft Studios comme éditeur, ce que la règle exclut.</td>
+<td><a href="https://en.wikipedia.org/wiki/Mark_of_the_Ninja">Mark of the Ninja, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Klei_Entertainment">Klei Entertainment, Wikipédia (en)</a>, <a href="https://web.archive.org/web/20131215165647/http://store.steampowered.com/app/214560/">Mark of the Ninja, page Steam archivée le 15/12/2013</a>, <a href="https://store.steampowered.com/api/appdetails?appids=214560&amp;l=french">API de la boutique Steam, Mark of the Ninja</a></td>
+</tr>
+<tr>
+<td>Road 96</td>
+<td>2021</td>
+<td>DigixArt</td>
+<td>FR</td>
+<td>THQ Nordic (mention légale de la page Steam&nbsp;: « Published 2021 by THQ Nordic GmbH, Austria »)</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>DigixArt appartenait à 100 % à Embracer (via Koch Media) depuis le 30 juillet 2021, et l'éditeur Steam est THQ Nordic, donc le studio et l'éditeur étaient dans le groupe à la sortie du 16 août 2021.</td>
+<td><a href="https://store.steampowered.com/app/1466640/Road_96/">Boutique Steam, Road 96</a>, <a href="https://www.embracer.com/?p=12002">Communiqué Embracer, rachat de DigixArt</a>, <a href="https://www.lejournaldesentreprises.com/breve/le-geant-suedois-embracer-rachete-le-studio-montpellierain-digixart-1575424">Le Journal des Entreprises, Embracer rachète DigixArt</a>, <a href="https://en.wikipedia.org/wiki/DigixArt">DigixArt, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Road_96">Road 96, Wikipédia (en)</a></td>
+</tr>
+<tr>
+<td>Satisfactory</td>
+<td>2020</td>
+<td>Coffee Stain Studios</td>
+<td>SE</td>
+<td>Coffee Stain Publishing</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Studio et éditeur appartiennent à Embracer depuis novembre 2018, avant l'arrivée sur Steam (juin 2020, après l'exclusivité Epic de mars 2019).</td>
+<td><a href="https://en.wikipedia.org/wiki/Satisfactory">Satisfactory, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Coffee_Stain_Studios">Coffee Stain Studios, Wikipédia (en)</a>, <a href="https://pcgamer.com/satisfactory-is-coming-to-steam-early-access-on-june-8">Satisfactory is coming to Steam Early Access on June 8, PC Gamer</a></td>
+</tr>
+<tr>
+<td>Spiral Knights</td>
+<td>2011</td>
+<td>Three Rings Design</td>
+<td>US</td>
+<td>SEGA</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Three Rings était encore indépendant, mais la page Steam de juin 2011 donne SEGA comme éditeur, et SEGA est un groupe.</td>
+<td><a href="https://en.wikipedia.org/wiki/Spiral_Knights">Spiral Knights, Wikipédia (en)</a>, <a href="https://www.engadget.com/2011/11/17/sega-snaps-up-spiral-knights-dev-three-rings/">Engadget, 17 novembre 2011</a>, <a href="https://gamesbeat.com/sega-buys-spiral-knights-game-developer-three-rings/">GamesBeat, 17 novembre 2011</a>, [Daniel James (game developer), Wikipédia (en)](https://en.wikipedia.org/wiki/Daniel_James_(game_developer%29), <a href="https://web.archive.org/web/20110630033201/http://store.steampowered.com/app/99900/">Copie archive.org de la page Steam 99900 du 20110630033201</a>, <a href="https://store.steampowered.com/api/appdetails?appids=99900&amp;l=french">API de la boutique Steam, Spiral Knights</a></td>
+</tr>
+<tr>
+<td>Subnautica</td>
+<td>2014</td>
+<td>Unknown Worlds Entertainment</td>
+<td>US</td>
+<td>Unknown Worlds Entertainment</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>À l'accès anticipé de décembre 2014, Perfect World détenait la majorité du studio depuis février 2013.</td>
+<td><a href="https://en.wikipedia.org/wiki/Subnautica">Subnautica, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Unknown_Worlds_Entertainment">Unknown Worlds Entertainment, Wikipédia (en)</a>, <a href="https://mmos.com/news/know-perfect-world-owns-subnautica-developer-unknown-worlds">Did You Know That Perfect World Owns Subnautica Developer Unknown Worlds?, MMOs.com</a></td>
+</tr>
+<tr>
+<td>V Rising</td>
+<td>2022</td>
+<td>Stunlock Studios</td>
+<td>SE</td>
+<td>Stunlock Studios</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Tencent a pris la majorité de Stunlock Studios en juillet 2021, dix mois avant l'accès anticipé de mai 2022&nbsp;: le studio appartenait déjà à un groupe à la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/V_Rising">V Rising, Wikipédia</a>, <a href="https://gamedeveloper.com/business/tencent-grabs-majority-stake-in-i-battlerite-i-and-i-v-rising-i-developer-stunlock-studios">Tencent grabs majority stake in Battlerite and V Rising developer Stunlock Studios, Game Developer (20/07/2021)</a></td>
+</tr>
+<tr>
+<td>Valheim</td>
+<td>2021</td>
+<td>Iron Gate AB</td>
+<td>SE</td>
+<td>Coffee Stain Publishing</td>
+<td>pas indépendant</td>
+<td>non</td>
+<td>Le jeu est édité par Coffee Stain Publishing, filiale d'Embracer depuis novembre 2018, donc détenu par un groupe à la sortie.</td>
+<td><a href="https://en.wikipedia.org/wiki/Valheim">Valheim, Wikipédia (en)</a>, <a href="https://en.wikipedia.org/wiki/Coffee_Stain_Studios">Coffee Stain Studios, Wikipédia (en)</a>, <a href="https://store.steampowered.com/api/appdetails?appids=892970&amp;cc=fr&amp;l=french&amp;filters=release_date,developers,publishers">API de la boutique Steam, appid 892970</a></td>
+</tr>
+</tbody>
+</table></div><p><a href="../regle-jeu-par-jeu.md">Télécharger le fichier regle-jeu-par-jeu.md</a></p>
+</main>
+<footer class="pied page"><a class="domaine" href="/">kavaliero.fr</a></footer>
+</body>
+</html>
